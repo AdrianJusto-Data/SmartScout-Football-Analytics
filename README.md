@@ -1,5 +1,7 @@
 # SmartScout · Football Analytics
 
+[English](README_EN.md)
+
 **Scouting basado en datos | Python · Machine Learning · Plotly Dash**
 
 Herramienta de apoyo al scouting que identifica perfiles futbolísticos estadísticamente comparables mediante similitud coseno, normalización y ponderaciones configurables. Proyecto de Fin de Máster y portafolio de analítica de datos de Adrian Justo Carballal.
@@ -127,6 +129,8 @@ Requisitos: Windows x64, Python 3.13.5 x64 con lanzador `py` y conexión a Inter
 2. Ejecuta `install.bat` desde la carpeta extraída.
 3. Una vez completada la instalación, ejecuta `start-m1-demo.bat`.
 4. Abre http://127.0.0.1:8051/similitud si el navegador no se abre automáticamente.
+
+Para explorar M8, M14 y M16, ejecuta `start-scouting-v2-demo.bat` después de instalar las dependencias y abre http://127.0.0.1:8050/scouting-v2 si es necesario. Este launcher activa exclusivamente la demostración ficticia de Scouting V2; su validación funcional está pendiente.
 
 La demo usa perfiles ficticios, no requiere el dataset privado y se ejecuta únicamente en el equipo local. La instalación de dependencias y la inicialización HTTP del candidato han sido verificadas en Windows mediante GitHub Actions en el repositorio de desarrollo privado. La regresión del candidato sin fondos gráficos de procedencia no acreditada también ha superado la validación Windows del candidato de desarrollo. Estas pruebas HTTP no acreditan por sí solas la interacción completa en navegador. La galería incluye M1 y el panel de ponderaciones M4 de un candidato de desarrollo separado. Existen evidencias de interacción sintética M2–M4 en ese candidato; no certifican que todos los modelos estén habilitados en esta distribución. 
 

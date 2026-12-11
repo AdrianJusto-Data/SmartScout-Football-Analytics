@@ -117,7 +117,7 @@ Requisitos: Windows x64, Python 3.13.5 x64 con lanzador `py` y conexión a Inter
 3. Una vez completada la instalación, ejecuta `start-m1-demo.bat`.
 4. Abre http://127.0.0.1:8051/similitud si el navegador no se abre automáticamente.
 
-La demo usa perfiles ficticios, no requiere el dataset privado y se ejecuta únicamente en el equipo local. La instalación de dependencias y la inicialización HTTP del candidato han sido verificadas en Windows mediante GitHub Actions en el repositorio de desarrollo privado. La regresión del candidato sin fondos gráficos de procedencia no acreditada también ha superado la validación Windows del candidato de desarrollo. Estas pruebas HTTP no acreditan por sí solas la interacción completa en navegador. Las capturas sintéticas M2–M4 acreditan interacción en un candidato de desarrollo separado; no certifican que todos los modelos estén habilitados en esta distribución. 
+La demo usa perfiles ficticios, no requiere el dataset privado y se ejecuta únicamente en el equipo local. La instalación de dependencias y la inicialización HTTP del candidato han sido verificadas en Windows mediante GitHub Actions en el repositorio de desarrollo privado. La regresión del candidato sin fondos gráficos de procedencia no acreditada también ha superado la validación Windows del candidato de desarrollo. Estas pruebas HTTP no acreditan por sí solas la interacción completa en navegador. La galería incluye M1 y el panel de ponderaciones M4 de un candidato de desarrollo separado. Existen evidencias de interacción sintética M2–M4 en ese candidato; no certifican que todos los modelos estén habilitados en esta distribución. 
 
 ## Limitaciones
 

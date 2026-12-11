@@ -59,6 +59,7 @@ def methodology_table():
 def layout(**kwargs):
     if not ACTIVE:
         return html.Div("No disponible")
+    from utils.od008_synthetic_ui import synthetic_panels
     opts=options()
     return html.Div([
         html.Div([html.H1("Centro de decisión deportiva"),html.P("Scouting V2 · DEMO SINTÉTICA — puntuaciones ilustrativas, no predicciones reales")],style={"background":"#14263e","color":"#fff","padding":"22px","borderRadius":"12px","marginBottom":"18px"}),
@@ -74,7 +75,7 @@ def layout(**kwargs):
         ],style={**GRID,"gridTemplateColumns":"repeat(auto-fit,minmax(min(100%,260px),1fr))","alignItems":"start"}),
         html.Button("Evaluar candidatos",id="dn-apply",n_clicks=0,style={"background":GOLD,"color":"#14263e","fontWeight":700,"padding":"12px 24px","border":0,"borderRadius":"8px","margin":"18px 0"}),
         html.P("Los resultados se eliminan al cambiar la configuración. Pulsa Evaluar candidatos para actualizar."),
-        html.Div(id="dn-results",role="status"), methodology_table()
+        html.Div(id="dn-results",role="status"), methodology_table(), synthetic_panels()
     ],style={"fontSize":"16px","width":"100%","maxWidth":"none","margin":"auto"})
 
 def bar(value):

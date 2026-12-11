@@ -135,11 +135,15 @@ The reported experimental results cover 2,690 derived profiles and 5,645 bounded
 
 To run the synthetic demo on Windows x64, install Python 3.13.5 x64, extract the repository ZIP, run `install.bat`, then `start-m1-demo.bat`. Open http://127.0.0.1:8051/similitud if necessary. Third-party data rights are separate from the MIT code license.
 
-## Autor
+## Contacto profesional / Professional contact
 
-**Adrian Justo Carballal** — Data Analytics & Football Analytics
+**Manuel Adrian Justo Carballal** — Data Analytics & Football Analytics
 
-[Portfolio](https://adrianjusto-data.github.io/) · [LinkedIn](https://www.linkedin.com/in/adrian-justo-carballal/)
+- **Correo / Email:** [madrianjusto@gmail.com](mailto:madrianjusto@gmail.com)
+- **LinkedIn:** [Adrian Justo Carballal](https://www.linkedin.com/in/adrian-justo-carballal/)
+- **Portafolio / Portfolio:** [adrianjusto-data.github.io](https://adrianjusto-data.github.io/)
+- **Disponibilidad:** abierto a oportunidades profesionales en Data Analytics, Business Intelligence y Football Analytics.
+- **Availability:** open to professional opportunities in Data Analytics, Business Intelligence and Football Analytics.
 
 Consulta [LICENSE](LICENSE) para las condiciones aplicables al proyecto. Los datos de terceros conservan sus propias condiciones.
 

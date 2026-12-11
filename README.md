@@ -112,12 +112,12 @@ La coincidencia mide sensibilidad de rankings, no precisión de scouting. M3 com
 
 Requisitos: Windows x64, Python 3.13.5 x64 con lanzador `py` y conexión a Internet para instalar dependencias.
 
-1. Descarga el código de la rama de demostración cuando se autorice su publicación y extrae el ZIP.
+1. Descarga el ZIP de este repositorio y extrae su contenido.
 2. Ejecuta `install.bat` desde la carpeta extraída.
 3. Una vez completada la instalación, ejecuta `start-m1-demo.bat`.
 4. Abre http://127.0.0.1:8051/similitud si el navegador no se abre automáticamente.
 
-La demo usa perfiles ficticios, no requiere el dataset privado y se ejecuta únicamente en el equipo local. La instalación de dependencias y la inicialización HTTP del candidato han sido verificadas en Windows mediante [GitHub Actions](https://github.com/AdrianJusto-Data/smartscout-football-analytics-Coseno/actions/runs/48879013324). La regresión del candidato sin fondos gráficos de procedencia no acreditada también ha superado la [validación Windows](https://github.com/AdrianJusto-Data/smartscout-football-analytics-Coseno/actions/runs/48886539132). Estas pruebas HTTP no acreditan por sí solas la interacción completa en navegador. Las capturas sintéticas M2–M4 acreditan interacción en un candidato de desarrollo separado; no certifican que todos los modelos estén habilitados en esta distribución. 
+La demo usa perfiles ficticios, no requiere el dataset privado y se ejecuta únicamente en el equipo local. La instalación de dependencias y la inicialización HTTP del candidato han sido verificadas en Windows mediante GitHub Actions en el repositorio de desarrollo privado. La regresión del candidato sin fondos gráficos de procedencia no acreditada también ha superado la validación Windows del candidato de desarrollo. Estas pruebas HTTP no acreditan por sí solas la interacción completa en navegador. Las capturas sintéticas M2–M4 acreditan interacción en un candidato de desarrollo separado; no certifican que todos los modelos estén habilitados en esta distribución. 
 
 ## Limitaciones
 

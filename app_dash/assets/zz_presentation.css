@@ -1,0 +1,79 @@
+/* SS-100 Presentation layer; loaded after style.css. */
+#ss-shell { min-height:100vh; background:var(--bg-main); color:var(--text-main); font-family:system-ui,Arial,sans-serif; }
+#ss-shell.theme-light { --bg-main:#f1f4f8; --bg-card:#fff; --primary:#193b60; --navbar-bg:#101d30; --navbar-text:#fff; --text-muted:#475569; }
+#ss-shell.theme-dark { --bg-main:#0c1422; --bg-card:#17263a; --primary:#e1bd73; --navbar-bg:#101d30; --navbar-text:#f8fafc; }
+#ss-shell .ss-navbar { flex-wrap:wrap; gap:12px; padding:14px 24px; }
+#ss-shell .brand { font-family:inherit; text-decoration:none; color:#e1bd73; }
+#ss-shell .ss-nav-links { flex-wrap:wrap; gap:6px; }
+#ss-shell .ss-nav-links a { font-family:inherit; font-size:.92rem; padding:8px; border:0; }
+#ss-shell .ss-container { width:100%; max-width:1440px; box-sizing:border-box; padding:24px; }
+#ss-shell .ss-title { font-family:inherit; font-size:clamp(1.8rem,3vw,2.8rem); text-align:left; }
+#ss-shell .ss-subtitle { text-align:left; margin-bottom:1.5rem; line-height:1.55; }
+#ss-shell .ss-card, #ss-shell .ss-kpi, #ss-shell .home-card, #ss-shell .js-plotly-plot, #ss-shell .dash-table-container, #ss-shell .Select-control, #ss-shell .Select__control { animation:none; opacity:1; }
+#ss-shell .ss-card { overflow-x:auto; }
+#ss-shell .ss-filters-row { display:flex; flex-wrap:wrap; gap:18px; align-items:flex-start; margin-bottom:20px; }
+#ss-shell .ss-filter { flex:1 1 190px; min-width:0; }
+#ss-shell .ss-filter-wide { flex-basis:240px; }
+#ss-shell a:focus-visible, #ss-shell button:focus-visible { outline:3px solid #d5a74e; outline-offset:3px; }
+#ss-shell .ss-hero { padding:clamp(20px,4vw,48px); background:#101d30; color:white; border-radius:14px; margin-bottom:20px; }
+#ss-shell .ss-hero .ss-title { color:white; }
+#ss-shell .ss-hero .ss-subtitle { color:#d5deeb; max-width:850px; }
+.ss-eyebrow { color:#e1bd73; font-size:.8rem; letter-spacing:.12em; font-weight:700; }
+.ss-cta { display:inline-block; padding:12px 18px; background:#e1bd73; color:#101d30; border-radius:7px; font-weight:700; text-decoration:none; }
+.ss-module-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+#ss-shell .ss-module { padding:22px; min-height:130px; }
+#ss-shell .ss-module:hover { transform:none; border-color:var(--primary); }
+.ss-module-link { display:block; margin-top:14px; color:var(--primary); font-weight:600; }
+.ss-section-title { margin:28px 0 16px; }
+.ss-disclosure { color:var(--text-muted); font-size:.9rem; line-height:1.5; margin:20px 0; }
+#ss-shell.theme-dark .js-plotly-plot .plotly text { fill:#26364b !important; }
+@media(max-width:700px){ #ss-shell .ss-container { padding:12px; } #ss-shell .ss-navbar { padding:12px; } }
+@media(prefers-reduced-motion:reduce){ #ss-shell * { animation:none!important; transition:none!important; } }
+
+#ss-shell .ss-nav-links a.ss-nav-active { opacity:1; color:#e1bd73; border-bottom:2px solid #e1bd73; }
+
+/* SS100 presentation readability */
+#ss-shell .ss-container { width:92%; max-width:1800px; margin-inline:auto; }
+#ss-shell .ss-navbar { position:sticky; top:0; z-index:100; }
+#ss-shell .ss-nav-links a { font-size:1rem; }
+#ss-shell .ss-filters-row { background:var(--bg-card); border-radius:12px; padding:18px; }
+#ss-shell .dash-table-container .dash-cell { font-family:system-ui,Arial,sans-serif!important; font-size:14px!important; padding:9px!important; }
+#ss-shell .dash-table-container .dash-header { background:#193b60!important; color:white!important; }
+#ss-shell .ss-kpi .value { font-size:1.8rem; }
+#ss-shell .ss-module-grid { grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+#ss-shell .ss-card table:not(.dash-table-container table) { border-collapse:collapse; width:100%; }
+#ss-shell .ss-card th, #ss-shell .ss-card td { padding:8px; }
+@media(max-width:700px){#ss-shell .ss-container{width:100%;} #ss-shell .ss-navbar{position:static;} }
+
+#ss-shell.theme-dark .dash-table-container .dash-cell:not(.ss-explorer .dash-cell) { background:#17263a!important; color:#f1f5f9!important; }
+#ss-shell.theme-dark .dash-table-container .dash-header { background:#193b60!important; color:white!important; }
+#ss-shell .ss-filter input { min-height:36px; border:1px solid #8795a7; border-radius:5px; padding:6px; box-sizing:border-box; }
+#ss-shell .ss-module-grid .ss-card { margin-bottom:12px; }
+
+/* SS100-BUG-001: dark dropdown contrast; legacy and current Dash controls. */
+#ss-shell.theme-dark :is(.Select-control,.Select-menu-outer,.Select-menu,.Select-option,.VirtualizedSelectOption,.Select__control,.Select__menu,.Select__menu-list,.Select__option,[role="listbox"],[role="option"],[role="combobox"],.dash-dropdown-content,.dash-dropdown-option,.dash-dropdown-trigger,.dash-dropdown-search) { background-color:#17263a!important; color:#f1f5f9!important; border-color:#64748b!important; }
+#ss-shell.theme-dark :is(.Select-value-label,.Select__single-value,.Select-input input,.Select__input,.Select__input-container,.dash-dropdown input,.dash-dropdown-search input) { color:#f1f5f9!important; background-color:transparent!important; }
+#ss-shell.theme-dark :is(.Select-placeholder,.Select__placeholder,.dash-dropdown-placeholder) { color:#b9c7d9!important; }
+#ss-shell.theme-dark :is(.Select-option.is-focused,.VirtualizedSelectFocusedOption,.Select__option--is-focused,.dash-dropdown-option:hover,[role="option"]:hover,[role="option"]:focus-visible) { background-color:#304965!important; color:#fff!important; }
+#ss-shell.theme-dark :is(.Select-option.is-selected,.VirtualizedSelectSelectedOption,.Select__option--is-selected,[role="option"][aria-selected="true"]) { background-color:#39516e!important; color:#fff!important; }
+#ss-shell.theme-dark :is(.Select--multi .Select-value,.Select__multi-value) { background-color:#304965!important; color:#fff!important; }
+#ss-shell.theme-dark :is(.Select__multi-value__label,.Select__multi-value__remove,.Select-value-icon) { color:#fff!important; }
+#ss-shell.theme-dark .ss-filter input:not([type="range"]) { background-color:#17263a; color:#f1f5f9; }
+#ss-shell.theme-dark .ss-filter input::placeholder { color:#b9c7d9; }
+
+/* SS100-BUG-002: secondary controls in dark mode. */
+#ss-shell.theme-dark { --text-main:#f1f5f9; --text-muted:#cbd5e1; color-scheme:dark; }
+#ss-shell.theme-dark :is(.ss-filter,.ss-filters-row) :is(label,legend,small,span) { color:#e2e8f0; }
+#ss-shell.theme-dark :is(.rc-slider-mark-text,.rc-slider-mark-text-active,.dash-slider-mark,.dash-slider-mark-label,.dash-range-slider-mark,.dash-slider-tooltip,.dash-dropdown-select-all,.dash-dropdown-select-all-label,.dash-dropdown-actions,.dash-dropdown-header) { color:#e2e8f0!important; }
+#ss-shell.theme-dark :is(.dash-dropdown-content,[role="listbox"]) :is(label,span,button,small) { color:#f1f5f9!important; }
+#ss-shell.theme-dark :is(.dash-dropdown-select-all,.dash-dropdown-actions,.dash-dropdown-header) { background-color:#17263a!important; }
+#ss-shell.theme-dark :is(input[type="number"],input[type="text"],input[type="search"]) { color:#f1f5f9!important; background-color:#17263a!important; border-color:#64748b!important; }
+#ss-shell.theme-dark :is(input[type="checkbox"],input[type="radio"],input[type="range"]) { accent-color:#e1bd73; }
+#ss-shell.theme-dark .rc-slider-rail { background-color:#64748b!important; }
+#ss-shell.theme-dark .rc-slider-track { background-color:#e1bd73!important; }
+#ss-shell.theme-dark .rc-slider-handle { border-color:#e1bd73!important; background-color:#e1bd73!important; }
+#ss-shell.theme-dark :is(.rc-slider-dot,.rc-slider-dot-active) { border-color:#94a3b8!important; background-color:#17263a!important; }
+
+#ss-shell .ss-context-actions { display:flex; flex-wrap:wrap; gap:12px; margin:16px 0; }
+
+/* Explorer: let Dash conditional inline colors win over generic dark rules. */

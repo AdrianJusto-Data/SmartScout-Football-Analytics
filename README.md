@@ -1,0 +1,138 @@
+# SmartScout · Football Analytics
+
+**Scouting basado en datos | Python · Machine Learning · Plotly Dash**
+
+Herramienta de apoyo al scouting que identifica perfiles futbolísticos estadísticamente comparables mediante similitud coseno, normalización y ponderaciones configurables. Proyecto de Fin de Máster y portafolio de analítica de datos de Adrian Justo Carballal.
+
+![Python](https://img.shields.io/badge/Python-3.13.5-3776AB?logo=python&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-Scientific%20computing-013243?logo=numpy)
+![Dash](https://img.shields.io/badge/Plotly-Dash-3D4E81?logo=plotly)
+![GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
+![Estado](https://img.shields.io/badge/Estado-Integraci%C3%B3n%20final-orange)
+
+[Portfolio](https://adrianjusto-data.github.io/) · [LinkedIn](https://www.linkedin.com/in/adrian-justo-carballal/)
+
+## Qué responde SmartScout
+
+- ¿Qué jugadores presentan un perfil estadístico similar al de una referencia?
+- ¿Cómo cambia el ranking al introducir criterios posicionales y ponderaciones?
+- ¿Qué diferencias de actividad y precisión existen entre dos perfiles?
+- ¿Cómo afectan la calidad de datos y las decisiones metodológicas a las recomendaciones?
+
+## Vistazo al producto
+
+Capturas sintéticas en modo oscuro nativo. M4 corresponde al candidato de desarrollo, no a una garantía de disponibilidad en la distribución M1.
+
+### Inicio
+
+![Inicio](docs/screenshots/home.png)
+
+### Explorador
+
+![Explorador](docs/screenshots/explorer.png)
+
+### Ficha de jugador
+
+![Ficha de jugador](docs/screenshots/profile.png)
+
+### Comparador
+
+![Comparador](docs/screenshots/compare.png)
+
+### Similitud M1
+
+![Similitud M1](docs/screenshots/similarity-M1.png)
+
+### Ponderaciones M4 (candidato de desarrollo)
+
+![Ponderaciones M4 (candidato de desarrollo)](docs/screenshots/weights-M4.png)
+
+## Resultados y escala
+
+| Indicador | Resultado verificado al 11/12/2026 |
+|---|---:|
+| Eventos de entrada | 3.071.395 |
+| Eventos aceptados | 2.832.753 |
+| Perfiles derivados | 2.690 |
+| Perfiles elegibles en evaluación experimental | 1.914 |
+| Consultas holdout del candidato | 785 |
+| Rankings experimentales | 3.140 |
+| Comparaciones modelo-puntuación mediante oráculos escalares acotados | 5.645 |
+| Métodos de prueba canónicos aceptados | 201 |
+
+Las 5.645 comparaciones corresponden a M2 (3.387), M3 (1.129) y M4 (1.129); no equivalen a jugadores únicos ni a métodos de prueba. Los oráculos comparten preparación de datos y cubren consultas acotadas. Las cifras describen evidencias de componentes y experimentos, no una certificación del producto integrado. Estado: integración final.
+
+## Fuentes de datos
+
+Datos de eventos Wyscout de cinco ligas europeas, con trazabilidad de adquisición, reconciliación y atribución. El dataset derivado se conserva de forma privada; no se incluye en el repositorio público. La versión histórica M1 se mantiene separada de OD003. Las fuentes y sus condiciones de uso deben distinguirse de la licencia del código.
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+ A[Eventos Wyscout] --> B[ETL y controles de calidad]
+ B --> C[Dataset derivado privado]
+ C --> D[Features y preparación]
+ D --> E[Similitud M2-M4]
+ E --> F[Dashboard Dash]
+ G[M1 histórico / demo sintética] --> H[Demo independiente]
+```
+
+## Modelos y metodología
+
+| Modelo | Enfoque |
+|---|---|
+| M1 | Baseline histórico congelado, demostración separada |
+| M2 | Similitud coseno con normalización global |
+| M3 | Comparación posicional y ponderación experimental por redundancia |
+| M4 | Comparación posicional con pesos configurables |
+
+OD003 utiliza actividad por 100 eventos aceptados y ratios con denominadores válidos, no productividad por 90 minutos. Los minutos no verificados permanecen ausentes. La normalización experimental se ajusta con datos de entrenamiento; Italia, Francia y Alemania forman el entrenamiento, Inglaterra y España el holdout. Los modelos no predicen valor de mercado ni éxito de fichaje.
+
+## Resultados comparativos
+
+Coincidencia media del Top 10 del candidato experimental:
+
+| Familia | M2/M3 | M3/M4 uniforme | M4 uniforme/personalizado |
+|---|---:|---:|---:|
+| Defensas | 57,35 % | 94,26 % | 86,78 % |
+| Centrocampistas | 53,26 % | 94,21 % | 84,21 % |
+| Delanteros | 63,04 % | 93,80 % | 85,15 % |
+
+La coincidencia mide sensibilidad de rankings, no precisión de scouting. M3 combina cambios de cohorte y ponderación; su calibración sigue siendo experimental.
+
+## Reproducibilidad y calidad
+
+- ETL con controles de integridad, atribución y exclusiones.
+- Dependencias fijadas y verificadas mediante hashes.
+- Pruebas unitarias, integración HTTP, Edge y oráculos numéricos.
+- Distribución Windows de la demo sintética con instalador y launcher local.
+
+## Instalación y uso de la demo sintética (Windows)
+
+Requisitos: Windows x64, Python 3.13.5 x64 con lanzador `py` y conexión a Internet para instalar dependencias.
+
+1. Descarga el código de la rama de demostración cuando se autorice su publicación y extrae el ZIP.
+2. Ejecuta `install.bat` desde la carpeta extraída.
+3. Una vez completada la instalación, ejecuta `start-m1-demo.bat`.
+4. Abre http://127.0.0.1:8051/similitud si el navegador no se abre automáticamente.
+
+La demo usa perfiles ficticios, no requiere el dataset privado y se ejecuta únicamente en el equipo local. La instalación de dependencias y la inicialización HTTP del candidato han sido verificadas en Windows mediante [GitHub Actions](https://github.com/AdrianJusto-Data/smartscout-football-analytics-Coseno/actions/runs/48879013324). La regresión del candidato sin fondos gráficos de procedencia no acreditada también ha superado la [validación Windows](https://github.com/AdrianJusto-Data/smartscout-football-analytics-Coseno/actions/runs/48886539132). Estas pruebas HTTP no acreditan por sí solas la interacción completa en navegador. Las capturas sintéticas M2–M4 acreditan interacción en un candidato de desarrollo separado; no certifican que todos los modelos estén habilitados en esta distribución. 
+
+## Limitaciones
+
+Se excluyeron 238.642 eventos (7,77 %); 226.039 no se asignaron a perfiles. Persisten diez discrepancias de marcador, una convención de autogoles provisional y una atribución de asistencias provisional. OD003 está aceptado únicamente para evaluación descriptiva privada controlada. No se afirma que la similitud demuestre infravaloración económica, rendimiento futuro o superioridad predictiva. No se inventan minutos ni denominadores.
+
+## Competencias demostradas
+
+Data engineering · Python · NumPy · Feature engineering · Machine Learning no supervisado · Data quality · Dash · Testing · CI/CD · Reproducibilidad · Football analytics.
+
+## Autor
+
+**Adrian Justo Carballal** — Data Analytics & Football Analytics
+
+[Portfolio](https://adrianjusto-data.github.io/) · [LinkedIn](https://www.linkedin.com/in/adrian-justo-carballal/)
+
+Consulta [LICENSE](LICENSE) para las condiciones aplicables al proyecto. Los datos de terceros conservan sus propias condiciones.
+
+*Proyecto académico y de portafolio. Borrador de presentación previo a la aceptación integrada.*

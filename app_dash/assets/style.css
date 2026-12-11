@@ -1,0 +1,231 @@
+
+/* === VARIABLES DE TEMA === */
+.theme-light {
+  --bg-main: #F3F4F6;
+  --bg-card: #FFFFFF;
+  --text-main: #111827;
+  --text-muted: #6B7280;
+  --border-color: #E5E7EB;
+  --primary: #1E3A8A;
+  --accent: #3B82F6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  --navbar-bg: #1E3A8A;
+  --navbar-text: #FFFFFF;
+}
+
+.theme-dark {
+  --bg-main: #0B132B; 
+  --bg-card: #1C2541; 
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --border-color: #334155;
+  --primary: #D4AF37; /* Dorado */
+  --accent: #F59E0B;
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  --navbar-bg: #050A1F;
+  --navbar-text: #D4AF37;
+}
+
+/* ========================================= */
+/*  FONDOS, PLOTLY Y MARKDOWN */
+/* ========================================= */
+
+/* 1. Arreglar el fondo blanco de la parte inferior */
+html, body, #react-entry-point, #_dash-app-content {
+    background-color: var(--bg-main) !important;
+    min-height: 100vh !important;
+}
+.ss-main-wrapper {
+    background-color: var(--bg-main) !important;
+}
+
+/* 2. Forzar el color dorado en los gráficos de Plotly en Modo Oscuro */
+.theme-dark .js-plotly-plot .plotly text,
+.theme-dark .js-plotly-plot .plotly .gtitle,
+.theme-dark .js-plotly-plot .plotly .xtick text,
+.theme-dark .js-plotly-plot .plotly .ytick text,
+.theme-dark .js-plotly-plot .plotly .legendtext {
+    fill: var(--primary) !important; /* Dorado */
+    color: var(--primary) !important;
+}
+
+/* 3. Arreglar el texto de Metodología (Markdown) en Modo Oscuro */
+.theme-dark .ss-card p,
+.theme-dark .ss-card li,
+.theme-dark .ss-card td,
+.theme-dark .ss-card strong,
+.theme-dark .ss-card span,
+.theme-dark .ss-card div {
+    color: var(--text-main) !important; /* Blanco/Gris claro */
+}
+
+.theme-dark .ss-card h1,
+.theme-dark .ss-card h2,
+.theme-dark .ss-card h3,
+.theme-dark .ss-card h4,
+.theme-dark .ss-card th {
+    color: var(--primary) !important; /* Dorado para los títulos */
+}
+
+/* 4. Tablas dentro del Markdown */
+.theme-dark .ss-card table {
+    border-color: var(--border-color) !important;
+}
+.theme-dark .ss-card th {
+    background-color: var(--bg-main) !important;
+}
+/* === ANIMACIONES SUTILES === */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ss-card, .ss-kpi, .home-card { animation: fadeIn 0.6s ease-out forwards; }
+
+/* === ESTRUCTURA GENERAL === */
+.ss-navbar {
+  background: var(--navbar-bg); padding: 1rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-bottom: 2px solid var(--border-color);
+}
+.ss-navbar .brand { color: var(--navbar-text); font-family: Georgia, 'Times New Roman', serif; font-size: 1.6rem; font-weight: 700; }
+.ss-nav-links { display: flex; gap: 0; align-items: center; }
+.ss-nav-links a { 
+  color: var(--navbar-text); text-decoration: none; font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.15rem; font-weight: 700; opacity: 0.85; transition: all 0.2s ease; 
+  padding: 0 1.2rem; border-right: 1px solid rgba(128, 128, 128, 0.3); 
+}
+.ss-nav-links a:last-of-type { border-right: none; }
+.ss-nav-links a:hover { opacity: 1; }
+
+.theme-toggle-btn {
+  background: transparent; border: 1px solid var(--border-color); color: var(--navbar-text);
+  padding: 0.4rem 0.8rem; border-radius: 20px; cursor: pointer; font-size: 1.2rem; margin-left: 1rem;
+  transition: 0.3s;
+}
+.theme-toggle-btn:hover { background: rgba(255,255,255,0.1); }
+
+.ss-container { max-width: 96%; margin: 0 auto; padding: 2rem 1rem; }
+
+/* === TARJETAS Y TEXTOS === */
+.ss-card, .ss-kpi, .home-card {
+  background: var(--bg-card); border-radius: 12px; border: 1px solid var(--border-color);
+  box-shadow: var(--shadow); transition: background 0.3s, border 0.3s;
+}
+.ss-card { padding: 1.5rem; margin-bottom: 1.5rem; }
+.ss-kpi { padding: 1.25rem; text-align: center; }
+.ss-kpi .value { font-size: 1.75rem; font-weight: 700; color: var(--primary); }
+.ss-kpi .label { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
+
+.ss-title { font-family: Georgia, 'Times New Roman', serif; font-size: 3rem; font-weight: 700; color: var(--primary); text-align: center; margin-top: 1rem; margin-bottom: 0.5rem; }
+.ss-subtitle { text-align: center; color: var(--text-muted); font-size: 1.15rem; margin-bottom: 3rem; }
+
+/* === TABLAS Y FIX MODO OSCURO === */
+.ss-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; color: var(--text-main); }
+.ss-table th { text-align: left; padding: 0.75rem; background: var(--bg-main); color: var(--primary); border-bottom: 2px solid var(--border-color); }
+.ss-table td { padding: 0.75rem; border-bottom: 1px solid var(--border-color); }
+
+.theme-dark .Select-control, .theme-dark .Select-menu-outer, .theme-dark .Select-value-label, .theme-dark .Select-placeholder,
+.theme-dark .Select__control, .theme-dark .Select__menu, .theme-dark .Select__single-value, .theme-dark .Select__input-container, 
+.theme-dark .Select__option, .theme-dark .Select__placeholder, .theme-dark .Select__indicator {
+    background-color: var(--bg-card) !important; color: var(--text-main) !important; border-color: var(--border-color) !important;
+}
+.theme-dark .Select__option--is-focused, .theme-dark .VirtualizedSelectFocusedOption { background-color: var(--border-color) !important; }
+
+.theme-dark .rc-slider-rail { background-color: var(--border-color) !important; }
+.theme-dark .rc-slider-track { background-color: var(--accent) !important; }
+.theme-dark .rc-slider-handle { border-color: var(--accent) !important; background-color: var(--bg-card) !important; }
+.theme-dark .rc-slider-mark-text { color: var(--text-muted) !important; }
+.theme-dark .rc-slider-dot { border-color: var(--border-color) !important; background-color: var(--bg-card) !important; }
+.theme-dark .rc-slider-dot-active { border-color: var(--accent) !important; }
+
+/* === FIX MARKDOWN (Metodología) === */
+.theme-dark .dash-markdown, .theme-dark .dash-markdown * { color: var(--text-main) !important; }
+.theme-dark .dash-markdown h1, .theme-dark .dash-markdown h2, .theme-dark .dash-markdown h3 { color: var(--primary) !important; }
+.theme-dark .dash-markdown th { background-color: var(--bg-main) !important; color: var(--primary) !important; }
+.theme-dark .dash-markdown td { border-bottom: 1px solid var(--border-color) !important; }
+
+/* === ESTILOS HOME === */
+.home-card { padding: 0; overflow: hidden; text-decoration: none !important; }
+a.home-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); border-color: var(--primary); }
+.theme-dark a.home-card:hover { box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2); border-color: var(--accent); }
+.home-card h3 { margin: 0 0 0.5rem 0; color: var(--primary); font-size: 1.4rem; font-weight: 700; }
+.home-card p { margin: 0; color: var(--text-muted); font-size: 1rem; line-height: 1.4; }
+div.home-card { cursor: default; }
+div.home-card:hover { transform: translateY(-2px); }
+
+/* === GRILLA KPI === */
+.ss-kpi-grid { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important; gap: 1rem !important; }
+
+/* === IMPRESIÓN / PDF === */
+@media print {
+  .ss-navbar, .theme-toggle-btn, #btn-export-pdf, .ss-filter { display: none !important; }
+  .ss-main-wrapper { background: white !important; color: black !important; }
+  .ss-card { box-shadow: none !important; border: 1px solid #ccc !important; page-break-inside: avoid; }
+}
+
+/* ========================================= */
+/* ANIMACIONES PREMIUM Y SUTILES             */
+/* ========================================= */
+
+/* 1. Animación base de entrada */
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 2. Efecto cascada para las tarjetas y KPIs */
+.ss-card, .ss-kpi {
+  animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0; /* Empiezan invisibles hasta que entra la animación */
+}
+
+/* Retardos para efecto cascada (los KPIs entran uno tras otro) */
+.ss-kpi:nth-child(1) { animation-delay: 0.1s; }
+.ss-kpi:nth-child(2) { animation-delay: 0.15s; }
+.ss-kpi:nth-child(3) { animation-delay: 0.2s; }
+.ss-kpi:nth-child(4) { animation-delay: 0.25s; }
+.ss-kpi:nth-child(5) { animation-delay: 0.3s; }
+.ss-kpi:nth-child(6) { animation-delay: 0.35s; }
+.ss-kpi:nth-child(7) { animation-delay: 0.4s; }
+
+/* 3. Animación de pulso para el gráfico de Radar (al cargar) */
+@keyframes pulseGlow {
+  0% { filter: drop-shadow(0 0 0px var(--accent)); }
+  50% { filter: drop-shadow(0 0 15px var(--accent)); }
+  100% { filter: drop-shadow(0 0 0px var(--accent)); }
+}
+.js-plotly-plot {
+  animation: slideUpFade 0.8s ease-out forwards, pulseGlow 3s infinite 1s;
+}
+
+/* 4. Brillo en los botones al pasar el ratón */
+.btn-primary, #btn-export-pdf, .theme-toggle-btn {
+  transition: all 0.3s ease;
+}
+.btn-primary:hover, #btn-export-pdf:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+}
+
+/* 5. Animación de carga para las tablas y desplegables */
+.dash-table-container, .Select-control, .Select__control {
+  animation: slideUpFade 0.5s ease-out forwards;
+}
+
+/* 6. Efecto hover en las tarjetas del Home (más pronunciado) */
+a.home-card {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+a.home-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+.theme-dark a.home-card:hover {
+  box-shadow: 0 20px 40px rgba(212, 175, 55, 0.25);
+  border-color: var(--accent);
+}
+
+/* 7. Transición suave al cambiar de tema */
+body, .ss-main-wrapper, .ss-card, .ss-kpi, .ss-table {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}

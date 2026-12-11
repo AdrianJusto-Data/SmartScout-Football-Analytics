@@ -58,9 +58,9 @@ Capturas sintéticas en modo oscuro nativo. M4 corresponde al candidato de desar
 | Consultas holdout del candidato | 785 |
 | Rankings experimentales | 3.140 |
 | Comparaciones modelo-puntuación mediante oráculos escalares acotados | 5.645 |
-| Métodos de prueba canónicos aceptados | 201 |
+| Métodos de prueba canónicos aceptados (proyecto de desarrollo) | 240 |
 
-Las 5.645 comparaciones corresponden a M2 (3.387), M3 (1.129) y M4 (1.129); no equivalen a jugadores únicos ni a métodos de prueba. Los oráculos comparten preparación de datos y cubren consultas acotadas. Las cifras describen evidencias de componentes y experimentos, no una certificación del producto integrado. Estado: integración final.
+Las 5.645 comparaciones corresponden a M2 (3.387), M3 (1.129) y M4 (1.129); no equivalen a jugadores únicos ni a métodos de prueba. Los oráculos comparten preparación de datos y cubren consultas acotadas. Las cifras describen evidencias de componentes y experimentos, no una certificación del producto integrado. De los 240 métodos, 39 son incrementales de OD008 (35 científicos y 4 de interfaz), aceptados en alcance sintético/de componentes; no implican integración ni certificación de la demo distribuida. Estado: integración final.
 
 ## Fuentes de datos
 
@@ -129,7 +129,7 @@ Data engineering · Python · NumPy · Feature engineering · Machine Learning n
 
 ## English summary
 
-SmartScout is a football scouting analytics project built with Python, NumPy and Plotly Dash. It explores statistical player similarity through cosine similarity, positional cohorts and configurable feature weights. The local Windows demo uses fictional profiles; the historical Wyscout-derived evaluation dataset is not distributed here.
+SmartScout is a football scouting analytics project built with Python, NumPy and Plotly Dash. It explores statistical player similarity through cosine similarity, positional cohorts and configurable feature weights. The development project has 240 accepted canonical test methods, including 39 incremental synthetic/component methods (35 science and 4 UI); these are not an integrated certification of the distributed demo. The local Windows demo uses fictional profiles; the historical Wyscout-derived evaluation dataset is not distributed here.
 
 The reported experimental results cover 2,690 derived profiles and 5,645 bounded model-score comparisons, not a fully certified integrated product. Exposure-adjusted per-90 metrics are not claimed. The additional research models are outside this baseline demo and are not represented as validated capabilities.
 

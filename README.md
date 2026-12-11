@@ -64,7 +64,7 @@ Las 5.645 comparaciones corresponden a M2 (3.387), M3 (1.129) y M4 (1.129); no e
 
 ## Fuentes de datos
 
-Datos de eventos Wyscout de cinco ligas europeas, con trazabilidad de adquisición, reconciliación y atribución. El dataset derivado se conserva de forma privada; no se incluye en el repositorio público. La versión histórica M1 se mantiene separada de OD003. La referencia bibliográfica candidata es Pappalardo et al. (2019), [DOI 10.1038/s41597-019-0247-7](https://doi.org/10.1038/s41597-019-0247-7). No se ha verificado la correspondencia exacta con la versión adquirida ni sus condiciones de uso. La licencia MIT cubre el código, no los datos de terceros. La demo distribuida utiliza exclusivamente perfiles ficticios; no se autoriza redistribución de los datos históricos.
+Datos de eventos Wyscout de cinco ligas europeas, con reconciliación parcial y atribución exacta de origen no verificada; persisten diez discrepancias de marcador. El dataset derivado se conserva de forma privada; no se incluye en el repositorio público. La versión histórica M1 se mantiene separada de OD003. La referencia bibliográfica candidata es Pappalardo et al. (2019), [DOI 10.1038/s41597-019-0247-7](https://doi.org/10.1038/s41597-019-0247-7). No se ha verificado la correspondencia exacta con la versión adquirida ni sus condiciones de uso. La licencia MIT cubre el código, no los datos de terceros. La demo distribuida utiliza exclusivamente perfiles ficticios; no se autoriza redistribución de los datos históricos.
 
 ## Arquitectura
 
@@ -129,7 +129,7 @@ Data engineering · Python · NumPy · Feature engineering · Machine Learning n
 
 ## English summary
 
-SmartScout is a football scouting analytics project built with Python, NumPy and Plotly Dash. It explores statistical player similarity through cosine similarity, positional cohorts and configurable feature weights. The development project has 240 accepted canonical test methods, including 39 incremental synthetic/component methods (35 science and 4 UI); these are not an integrated certification of the distributed demo. The local Windows demo uses fictional profiles; the historical Wyscout-derived evaluation dataset is not distributed here. Exact source-version attribution and data usage rights remain unverified; the MIT code license does not extend to third-party data.
+SmartScout is a football scouting analytics project built with Python, NumPy and Plotly Dash. It explores statistical player similarity through cosine similarity, positional cohorts and configurable feature weights. The development project has 240 accepted canonical test methods, including 39 incremental synthetic/component methods (35 science and 4 UI); these are not an integrated certification of the distributed demo. The local Windows demo uses fictional profiles; the historical Wyscout-derived evaluation dataset is not distributed here. Historical score reconciliation is partial (ten discrepancies remain). Exact source-version attribution and data usage rights remain unverified; the MIT code license does not extend to third-party data.
 
 The reported experimental results cover 2,690 derived profiles and 5,645 bounded model-score comparisons, not a fully certified integrated product. Exposure-adjusted per-90 metrics are not claimed. The additional research models are outside this baseline demo and are not represented as validated capabilities.
 

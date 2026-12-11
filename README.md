@@ -87,6 +87,17 @@ flowchart LR
 | M3 | Comparación posicional y ponderación experimental por redundancia |
 | M4 | Comparación posicional con pesos configurables |
 
+### Extensión experimental Scouting V2
+
+| Modelo | Disponibilidad en el candidato |
+|---|---|
+| M8 | Arquetipos mediante clustering, demostración ficticia |
+| M14 | Recomendación híbrida multicriterio, demostración ficticia |
+| M16 | Compatibilidad con requisitos tácticos declarados, demostración ficticia |
+| M11, M12, M13 | Investigación; sin activación real ni distribución de modelos entrenados |
+
+Los paneles adicionales están integrados en la ruta experimental `/scouting-v2`, condicionada a la activación sintética explícita. El launcher M1 mantiene esa ruta deshabilitada. La aceptación funcional de la integración sigue pendiente; no se afirma estabilidad real de clusters ni capacidad predictiva o económica.
+
 OD003 utiliza actividad por 100 eventos aceptados y ratios con denominadores válidos, no productividad por 90 minutos. Los minutos no verificados permanecen ausentes. La normalización experimental se ajusta con datos de entrenamiento; Italia, Francia y Alemania forman el entrenamiento, Inglaterra y España el holdout. Los modelos no predicen valor de mercado ni éxito de fichaje.
 
 ## Resultados comparativos
@@ -131,7 +142,7 @@ Data engineering · Python · NumPy · Feature engineering · Machine Learning n
 
 SmartScout is a football scouting analytics project built with Python, NumPy and Plotly Dash. It explores statistical player similarity through cosine similarity, positional cohorts and configurable feature weights. The development project has 240 accepted canonical test methods, including 39 incremental synthetic/component methods (35 science and 4 UI); these are not an integrated certification of the distributed demo. The local Windows demo uses fictional profiles; the historical Wyscout-derived evaluation dataset is not distributed here. Historical score reconciliation is partial (ten discrepancies remain). Exact source-version attribution and data usage rights remain unverified; the MIT code license does not extend to third-party data.
 
-The reported experimental results cover 2,690 derived profiles and 5,645 bounded model-score comparisons, not a fully certified integrated product. Exposure-adjusted per-90 metrics are not claimed. The additional research models are outside this baseline demo and are not represented as validated capabilities.
+The reported experimental results cover 2,690 derived profiles and 5,645 bounded model-score comparisons, not a fully certified integrated product. Exposure-adjusted per-90 metrics are not claimed. The candidate includes experimental fictional M8 clustering, M14 hybrid recommendation and M16 declared tactical fit panels on the gated Scouting V2 route. The M1 launcher keeps this route disabled. Integrated runtime acceptance is pending. M11–M13 are not distributed as trained real-data models.
 
 To run the synthetic demo on Windows x64, install Python 3.13.5 x64, extract the repository ZIP, run `install.bat`, then `start-m1-demo.bat`. Open http://127.0.0.1:8051/similitud if necessary. Third-party data rights are separate from the MIT code license.
 

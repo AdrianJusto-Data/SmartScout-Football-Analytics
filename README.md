@@ -127,6 +127,14 @@ Se excluyeron 238.642 eventos (7,77 %); 226.039 no se asignaron a perfiles. Pers
 
 Data engineering · Python · NumPy · Feature engineering · Machine Learning no supervisado · Data quality · Dash · Testing · CI/CD · Reproducibilidad · Football analytics.
 
+## English summary
+
+SmartScout is a football scouting analytics project built with Python, NumPy and Plotly Dash. It explores statistical player similarity through cosine similarity, positional cohorts and configurable feature weights. The local Windows demo uses fictional profiles; the historical Wyscout-derived evaluation dataset is not distributed here.
+
+The reported experimental results cover 2,690 derived profiles and 5,645 bounded model-score comparisons, not a fully certified integrated product. Exposure-adjusted per-90 metrics are not claimed. The additional research models are outside this baseline demo and are not represented as validated capabilities.
+
+To run the synthetic demo on Windows x64, install Python 3.13.5 x64, extract the repository ZIP, run `install.bat`, then `start-m1-demo.bat`. Open http://127.0.0.1:8051/similitud if necessary. Third-party data rights are separate from the MIT code license.
+
 ## Autor
 
 **Adrian Justo Carballal** — Data Analytics & Football Analytics

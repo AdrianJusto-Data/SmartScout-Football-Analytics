@@ -1,0 +1,93 @@
+name: SS400 targeted synthetic V2 runtime
+on:
+  push:
+    branches:
+      - qa/ss400-v2-targeted-runtime-068babdf
+permissions:
+  contents: read
+jobs:
+  targeted-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 068babdf0f2858c3461f503e52fb294d0aae328f
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install targeted Linux smoke dependencies
+        run: |
+          python -m pip install 'dash==4.5.2' 'numpy==2.5.5' 'scikit-learn==1.10.0' 'pandas==3.1.2' 'plotly==7.2.0' 'pyarrow==26.0.1'
+          python -m pip check
+      - name: Verify fictional enabled page and functional scores
+        env:
+          SMARTSCOUT_SYNTHETIC_DEMO: '1'
+          SMARTSCOUT_INDEPENDENT_MVP: '0'
+          SMARTSCOUT_DASH_NEXT: '1'
+          SMARTSCOUT_EXPANSION_PREVIEW: '0'
+        run: |
+          python - <<'PY'
+          import sys, json, os
+          sys.path.insert(0, 'app_dash')
+          import dash
+          from dash._utils import to_json
+          import app
+          assert app.NEXT and not app.INDEPENDENT
+          client=app.app.server.test_client()
+          response=client.get('/scouting-v2')
+          assert response.status_code==200, response.status_code
+          entry=next(v for v in dash.page_registry.values() if v.get('path')=='/scouting-v2')
+          layout=entry['layout']
+          payload=to_json(layout() if callable(layout) else layout)
+          for token in ('FICTICIO-A','FICTICIO-B','FICTICIO-C','85.00%','70.00%','100.00%','50.00%','Exclusiones','indicador_ficticio','adecuacion_declarada','M8','M14','M16','HOLD'):
+              assert token in payload, ('rendered token missing', token)
+          from utils.od008_synthetic_ui import synthetic_panels
+          from smartscout_data.science.tactical_m16 import tactical_fit
+          from smartscout_data.science.hybrid_m14 import recommend
+          ids=('FICTICIO-A','FICTICIO-B','FICTICIO-C')
+          fit=tactical_fit([{'id':k,'features':{'indicador_ficticio':v}} for k,v in zip(ids,(.8,.5,None))], {'indicador_ficticio':(.7,.9,.4,1.)})
+          assert [(r['id'],round(r['score'],5)) for r in fit['ranked']]==[('FICTICIO-A',1.),('FICTICIO-B',.5)]
+          assert fit['excluded']==[{'id':'FICTICIO-C','missing':['indicador_ficticio']}]
+          combo=recommend([{'id':k,'scores':{'similitud_ficticia':v,'adecuacion_declarada':next((r['score'] for r in fit['ranked'] if r['id']==k),None)}} for k,v in zip(ids,(.7,.9,.8))], {'similitud_ficticia':.5,'adecuacion_declarada':.5})
+          assert [(r['id'],round(r['score'],5)) for r in combo['ranked']]==[('FICTICIO-A',.85),('FICTICIO-B',.7)]
+          assert combo['excluded']==[{'id':'FICTICIO-C','missing':['adecuacion_declarada']}]
+          assert client.get('/_dash-layout').status_code==200
+          print('SS400_TARGETED_V2_ENABLED_AND_RENDERED_PASS')
+          PY
+      - name: Verify independent M1 mode blocks V2 route
+        env:
+          SMARTSCOUT_SYNTHETIC_DEMO: '1'
+          SMARTSCOUT_INDEPENDENT_MVP: '1'
+          SMARTSCOUT_DASH_NEXT: '0'
+          SMARTSCOUT_EXPANSION_PREVIEW: '0'
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,'app_dash')
+          import app
+          assert app.INDEPENDENT and not app.NEXT
+          c=app.app.server.test_client()
+          assert c.get('/scouting-v2').status_code==404
+          assert c.get('/similitud').status_code==200
+          assert c.get('/_dash-layout').status_code==200
+          print('SS400_TARGETED_M1_FAIL_CLOSED_PASS')
+          PY
+      - name: Verify synthetic-only activation
+        env:
+          SMARTSCOUT_SYNTHETIC_DEMO: '0'
+          SMARTSCOUT_INDEPENDENT_MVP: '0'
+          SMARTSCOUT_DASH_NEXT: '1'
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,'app_dash')
+          try:
+              import app
+          except (ValueError,RuntimeError) as e:
+              assert 'synthetic' in str(e).lower() or 'real startup hold' in str(e).lower()
+              print('SS400_TARGETED_REAL_ACTIVATION_BLOCKED_PASS',type(e).__name__)
+          else:
+              raise AssertionError('Real startup unexpectedly enabled')
+          PY

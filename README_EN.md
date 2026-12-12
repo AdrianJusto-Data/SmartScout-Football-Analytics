@@ -12,14 +12,15 @@ Extract the ZIP on Windows x64, install [CPython 3.13 x64](https://www.python.or
 
 ## Product gallery
 
-Native dark-mode screenshots using fictional profiles. M4 illustrates the weighting panel in the research environment, separate from the M1 demonstration.
+Author-supplied screenshots using fictional profiles, in both dark and light mode.
 
-![Home](docs/screenshots/home.png)
-![Explorer](docs/screenshots/explorer.png)
-![Player profile](docs/screenshots/profile.png)
-![Comparison](docs/screenshots/compare.png)
-![M1 similarity](docs/screenshots/similarity-M1.png)
-![M4 weights](docs/screenshots/weights-M4.png)
+![Player comparison](docs/screenshots/comparador.webp)
+![Recruitment recommendations](docs/screenshots/recomendaciones.webp)
+![Player profile](docs/screenshots/ficha-jugador.webp)
+![Cross-section](docs/screenshots/cross-section.webp)
+![Scouting V2](docs/screenshots/scouting-v2.webp)
+
+The screenshots illustrate the reference design. Scouting V2 also includes the interactive M2–M4 similarity laboratory.
 
 ## Research evidence
 
@@ -39,9 +40,9 @@ The score comparisons comprise M2 (3,387), M3 (1,129) and M4 (1,129), not unique
 ## Methodology and model availability
 
 - M1: frozen historical baseline, separate synthetic demonstration.
-- M2: globally normalized cosine similarity.
-- M3: positional comparison with experimental redundancy weighting.
-- M4: positional comparison with configurable weights.
+- M2: globally normalized cosine similarity, interactive in Scouting V2.
+- M3: positional comparison with experimental redundancy weighting, interactive.
+- M4: positional comparison with 13 configurable weights, interactive.
 - M8, M14 and M16: interactive fictional clustering, multicriteria recommendation and declared tactical-fit panels in Scouting V2.
 - M11–M13: research directions; no validated real-data predictive deployment.
 
@@ -63,9 +64,19 @@ The application uses fictional profiles. Historical Windows dependency/HTTP chec
 
 ## Data provenance and limitations
 
-Historical Wyscout event data from five European leagues are retained privately. The candidate bibliographic reference is [Pappalardo et al. (2019)](https://doi.org/10.1038/s41597-019-0247-7); exact source-version attribution and usage rights remain unverified. Third-party data are not distributed here.
+**The derived historical dataset is retained privately and is not included in the public repository.** The 2017/18 research covers five European leagues using Wyscout event data. See the scientific reference [Pappalardo et al. (2019)](https://doi.org/10.1038/s41597-019-0247-7) and the [technical data-quality notes](docs/metodologia-datos.md). The professional demo runs on fictional profiles; the MIT license covers code, not third-party data.
 
-238,642 events (7.77%) were excluded; 226,039 were not assigned to profiles. Ten score discrepancies remain, with provisional own-goal and assist attribution conventions. OD003 is accepted only for controlled private descriptive evaluation. No fabricated minutes, market valuations or future-performance claims.
+The evaluation is descriptive; no exposure-adjusted productivity, market valuation or future-performance claims are made.
+
+## What changed from the original project
+
+| Area | Original concept | SmartScout 1.0 |
+|---|---|---|
+| Data | Historical pipeline and metrics | Private event-based dataset, controlled exclusions and canonical identity |
+| Similarity | Cosine baseline | M1 preserved; executable M2 global, M3 positional, M4 weighted |
+| Evaluation | Exploratory comparisons | League-based train/holdout; 785 queries, 3,140 rankings, 5,645 numerical comparisons |
+| Decision support | Heuristic prioritization | Configurable decision centre and illustrative M8/M14/M16 |
+| Delivery | Application and scripts | Separate private/professional editions, one-click launch, hash-pinned dependencies |
 
 ## Future research
 

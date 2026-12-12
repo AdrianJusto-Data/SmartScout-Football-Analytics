@@ -23,10 +23,12 @@ else:
         ('Recomendaciones', 'Construye una lista de candidatos según criterios de búsqueda.', '/recomendaciones'),
         ('Cross-section', 'Explora distribuciones y relaciones entre métricas.', '/cross-section'),
         ('Top promesas', 'Consulta el ranking de jóvenes según los datos disponibles.', '/promesas'),
+        ('Scouting V2', 'Ejecuta M2–M4 y explora M8, M14 y M16 en el centro de decisión.', '/scouting-v2'),
         ('Metodología', 'Revisa el método, sus supuestos y limitaciones.', '/metodologia'),
     ]
 
     def layout(**_query_parameters):
+        import os
         df = cargar_final()
         prospects = cargar_top_promesas()
         def stat(value, label, detail):
@@ -48,7 +50,8 @@ else:
                 stat(str(len(ROLES_CONFIG)), 'Roles', 'Configuración del motor'),
             ], className='ss-kpi-grid'),
             html.H2('Herramientas de scouting', className='ss-section-title'),
-            html.Div([dcc.Link(html.Div([html.H3(name), html.P(detail), html.Span('Abrir módulo →', className='ss-module-link')]), href=path, className='home-card ss-module') for name, detail, path in MODULES], className='ss-module-grid'),
-            html.P('Prototipo académico de apoyo a decisiones. Los resultados no constituyen garantías de rendimiento, precio de fichaje ni evolución futura.', className='ss-disclosure'),
+            html.Div([dcc.Link(html.Div([html.H3(name), html.P(detail), html.Span('Abrir módulo →', className='ss-module-link')]), href=path, className='home-card ss-module') for name, detail, path in MODULES if path != '/scouting-v2' or os.environ.get('SMARTSCOUT_DASH_NEXT')=='1'], className='ss-module-grid'),
+            html.Div([html.H2('Resultados del proyecto'),html.P('Evaluación histórica privada · cifras del estudio, no registros de la demostración.'),html.Div([stat('3.071.395','Eventos de entrada','Procesamiento y calidad'),stat('2.690','Perfiles derivados','Evaluación 2017/18'),stat('5.645','Comparaciones','M2, M3 y M4'),stat('240','Pruebas canónicas','Controles aceptados en desarrollo')],className='ss-kpi-grid')],className='ss-card'),
+            html.P('Proyecto académico de apoyo a decisiones. Los resultados no constituyen garantías de rendimiento, precio de fichaje ni evolución futura.', className='ss-disclosure'),
         ])
 

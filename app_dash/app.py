@@ -64,7 +64,7 @@ if not NEXT:
             if isinstance(payload, dict) and 'dn-' in str(payload.get('output', '')):
                 abort(404)
 
-app.layout = html.Div(id='ss-shell', className='theme-light', children=[
+app.layout = html.Div(id='ss-shell', className='theme-dark', children=[
     
     dcc.Location(id='url', refresh=False),
     
@@ -74,7 +74,7 @@ app.layout = html.Div(id='ss-shell', className='theme-light', children=[
         dcc.Link('SmartScout', href='/', className='brand'),
         html.Div([
             *[dcc.Link(label, href=path, id={'type': 'ss-nav', 'path': path}) for path, label in RENDERED_NAV],
-            html.Button('Modo oscuro', id='theme-toggle-btn', className='theme-toggle-btn', n_clicks=0)
+            html.Button('Modo claro', id='theme-toggle-btn', className='theme-toggle-btn', n_clicks=0)
         ], className='ss-nav-links')
     ], className='ss-navbar'),
 
@@ -101,8 +101,8 @@ def scouting_width(pathname):
 )
 def toggle_theme(n_clicks, current_class):
     if n_clicks % 2 == 1: # Si el número de clics es impar, modo oscuro
-        return 'theme-dark', 'Modo claro'
-    return 'theme-light', 'Modo oscuro'
+        return 'theme-light', 'Modo oscuro'
+    return 'theme-dark', 'Modo claro'
 
 @callback(Output({'type': 'ss-nav', 'path': ALL}, 'className'), Input('url', 'pathname'))
 def active_navigation(pathname):

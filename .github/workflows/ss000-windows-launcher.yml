@@ -1,0 +1,59 @@
+name: SS000 Windows launcher smoke
+on:
+  push:
+    branches:
+      - qa/ss000-windows-launcher
+permissions:
+  contents: read
+jobs:
+  windows-launch:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '7e6a1d1ea45b36f0604c44ade404ac38da698f5a'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.6'
+          architecture: x64
+      - name: Confirm patch compatibility and prepare empty environment
+        shell: cmd
+        run: |
+          git rev-parse HEAD
+          python --version
+          python smartscout_launcher.py check-python || exit /b 1
+          python -m venv .venv || exit /b 1
+          .venv\Scripts\python.exe -c "import sys; assert sys.version_info[:3] == (3,13,6)" || exit /b 1
+      - name: One-click install and loopback startup
+        shell: python
+        run: |
+          import os, subprocess, time, urllib.request, pathlib
+          opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+          def smoke(bat, port, route):
+              log = pathlib.Path("ss000-" + str(port) + ".log")
+              with log.open("wb") as output:
+                  proc = subprocess.Popen(["cmd.exe", "/d", "/c", "call", bat], stdout=output, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+                  try:
+                      deadline = time.monotonic() + 360
+                      while time.monotonic() < deadline:
+                          if proc.poll() is not None:
+                              raise RuntimeError("Launcher quit: " + str(proc.returncode))
+                          try:
+                              with opener.open("http://127.0.0.1:" + str(port) + route, timeout=2) as response:
+                                  if response.status == 200:
+                                      break
+                          except OSError:
+                              time.sleep(2)
+                      else:
+                          raise TimeoutError("Local server did not start")
+                      with opener.open("http://127.0.0.1:" + str(port) + "/_dash-layout", timeout=10) as response:
+                          layout = response.read().decode("utf-8")
+                          assert response.status == 200 and "ss-shell" in layout and "ficticios" in layout
+                      print("PASS", bat, route, flush=True)
+                  finally:
+                      subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
+              print(log.read_text(errors="replace"))
+          smoke("Abrir-SmartScout.bat", 8050, "/scouting-v2")
+          subprocess.run([r".venv\Scripts\python.exe", "smartscout_launcher.py", "check-deps"], check=True)
+          smoke("start-m1-demo.bat", 8051, "/similitud")

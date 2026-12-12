@@ -1,0 +1,61 @@
+{
+  "registry_version": "1.0.1",
+  "source_commit": "1ac2296527b7ec23ee96fb6422d885df444e62c5",
+  "scope": "Versioned code-based ranking artifacts; no persisted trained parameters or production champion.",
+  "artifacts": {
+    "OD003": {
+      "path": "smartscout_data/independent/od003_rank.py",
+      "sha256": "44632b3e584c70447ed404a15915dc4f49120415b50923f9ad0c34798ea451a5",
+      "models": [
+        {
+          "id": "M2",
+          "version": "1.0.1",
+          "status": "experimental-baseline"
+        },
+        {
+          "id": "M3",
+          "version": "1.0.1",
+          "status": "experimental-candidate"
+        },
+        {
+          "id": "M4",
+          "version": "1.0.1",
+          "status": "experimental-candidate"
+        }
+      ],
+      "signature": {
+        "input": {
+          "prepared": "list of (canonical key, role DF/MD/FW, 13 finite numeric features)",
+          "reference": "5-part canonical key from prepared cohort",
+          "model": "M2 | M3 | M4",
+          "weights": "null for M2/M3; array of 13 finite nonnegative numbers for M4 with >=3 active nonconstant features",
+          "top_k": "positive integer, default 10"
+        },
+        "output": "descending list of (canonical key, cosine similarity float in [0,1]); at most top_k; excludes reference identity and non-training competitions"
+      }
+    },
+    "M8": {
+      "path": "smartscout_data/science/archetypes_m8.py",
+      "sha256": "0a5a18496bdb57e2a58f4871983bc588e7d06e0b8da5560f8f39a83f3b8912c8",
+      "version": "1.0.1",
+      "status": "fictional demonstration; fitted in memory",
+      "signature": {
+        "input": "finite numeric matrix n x 13, k integer >=2, enough distinct profiles",
+        "output": "fitted scaler and KMeans estimator; assign returns integer cluster labels"
+      }
+    }
+  },
+  "historical_baseline": {
+    "id": "M1",
+    "version": "1.0.1",
+    "status": "frozen historical baseline, distinct contract; no comparison as substitutable version",
+    "reference": "app_dash/utils/real_presentation.py"
+  },
+  "fixture": {
+    "path": "app_dash/utils/od003_similarity.py",
+    "sha256": "45a5c99edc2048ba2dc3331f88549e36be960879f7c88ce33d4f212ed5969ad9",
+    "scope": "60 invented event-only profiles; no historical records"
+  },
+  "version_policy": "Changing an artifact or fixture requires a new registry version and hash, review of model card, and passing reproducibility tests; no automatic promotion.",
+  "digest_policy": "SHA-256 of UTF-8 source bytes with CRLF normalized to LF; no other normalization permitted."
+}

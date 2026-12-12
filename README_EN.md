@@ -48,6 +48,10 @@ The score comparisons comprise M2 (3,387), M3 (1,129) and M4 (1,129), not unique
 
 OD003 uses activity per 100 accepted events and valid ratios, not per-90 productivity. Training uses Italy, France and Germany; England and Spain are held out. Ranking overlap measures sensitivity, not scouting accuracy.
 
+## Reproducible model evidence
+
+The demo supports local interactive inference and a reproducible **batch** evaluation, not a remote prediction API. See the [model card](docs/model-card.md), [versioned model registry](models/registry.json), [executed notebook](notebooks/01_scouting_evidence.ipynb), and [MLOps evidence and commands](docs/mlops-evidencias.md). The evaluation runs existing models on fictional profiles, producing a JSON report and structured inference logs.
+
 ## Run locally on Windows
 
 Windows x64, standard 64-bit CPython 3.13.x (via `py` or `python` on PATH), and internet access for first-time dependency installation are required.

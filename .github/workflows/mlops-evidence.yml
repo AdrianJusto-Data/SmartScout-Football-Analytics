@@ -1,0 +1,42 @@
+name: SmartScout reproducible MLOps evidence
+on:
+  push:
+    branches: [main, docs/ss000-mlops-evidence]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: "1"
+      LOKY_MAX_CPU_COUNT: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.6'
+          architecture: x64
+      - name: Install locked project environment
+        shell: cmd
+        run: |
+          python -m venv .venv || exit /b 1
+          call install.bat --no-pause
+      - name: Lint evidence tools and tests
+        shell: cmd
+        run: |
+          python -m pip install ruff==0.15.0 || exit /b 1
+          python -m ruff check scripts tests
+      - name: Tests and notebook reproducibility
+        shell: cmd
+        run: .venv\Scripts\python.exe -m unittest discover -s tests -v
+      - name: Fit, batch inference and structured logs
+        shell: cmd
+        run: .venv\Scripts\python.exe scripts\evaluate_demo.py --out runs\demo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smartscout-evidence
+          path: runs/demo/
+          if-no-files-found: error
+          retention-days: 7

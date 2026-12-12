@@ -140,6 +140,17 @@ La coincidencia mide sensibilidad de rankings, no precisión de scouting. M3 com
 - Pruebas de componentes, oráculos numéricos y comprobaciones HTTP; evidencia focalizada de Scouting V2 y su aislamiento respecto a M1.
 - Distribución Windows de la demo sintética con instalador y launcher local.
 
+### Evaluación técnica reproducible (MLOps)
+
+La aplicación ofrece inferencia interactiva local mediante Dash y un lote reproducible (**batch**) para los modelos existentes; no expone una API de predicción remota.
+
+- [Ficha de modelos](docs/model-card.md): métricas, conjuntos de ajuste y holdout, firmas, limitaciones y actualización.
+- [Registro versionado](models/registry.json): artefactos de modelo en código verificados por SHA-256.
+- [Notebook de análisis ejecutado](notebooks/01_scouting_evidence.ipynb): evaluación ficticia, independiente del dataset privado.
+- [Reproducción, comandos, tests y evidencias MLOps](docs/mlops-evidencias.md).
+
+Tras instalar, ejecuta `.venv\Scripts\python.exe scripts\evaluate_demo.py --out runs\demo` para reproducir el ajuste y los rankings de ejemplo; genera un informe JSON y logs estructurados. Los tests se ejecutan con `.venv\Scripts\python.exe -m unittest discover -s tests -v`.
+
 ## Instalación y uso local (Windows)
 
 **Requisitos:** Windows x64, CPython 3.13 x64 (cualquier revisión 3.13.x estándar) con lanzador `py` o `python` en PATH, y conexión a Internet para la primera instalación de dependencias.

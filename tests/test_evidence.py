@@ -28,6 +28,20 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(len(self.engine.FEATURES), 13)
         self.assertTrue(all(len(x[2]) == 13 and all(math.isfinite(v) for v in x[2]) for x in self.prepared))
 
+    def test_source_hash_canonical_line_endings(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "source.py"
+            original = b"print(1)\n"
+            path.write_bytes(original)
+            pin = evidence.digest(path)
+            path.write_bytes(original.replace(b"\n", b"\r\n"))
+            self.assertEqual(evidence.digest(path), pin)
+            path.write_bytes(b"print(2)\r\n")
+            self.assertNotEqual(evidence.digest(path), pin)
+        with patch.object(evidence, "digest", return_value="0" * 64):
+            with self.assertRaisesRegex(ValueError, "Registered model artifact mismatch"):
+                evidence.load_registered_engine()
+
     def test_rank_and_model_fit(self):
         self.assertEqual(self.report["training_profiles"], 36)
         self.assertEqual(self.report["holdout_profiles"], 24)

@@ -15,7 +15,7 @@ SmartScout apoya el scouting mediante similitud estadística y escenarios explor
 | M14/M16 | 1.0.1 | Reglas multicriterio y adecuación táctica declarada; demostración ficticia. |
 | M11–M13 | Investigación | Sin modelos entrenados ni activación real distribuida. |
 
-El [registro local de modelos en código](../models/registry.json) identifica los artefactos OD003 y M8 mediante ruta, versión y SHA-256 y documenta sus firmas. El script reproducible verifica esos hashes antes de ejecutarlos. M2 es la primera referencia del contrato experimental OD003; M1 permanece separado. M2–M4 ajustan la transformación durante cada consulta; no se distribuyen pesos entrenados serializados. M8 se ajusta en memoria en la prueba de ejemplo. No hay champion en producción ni promoción automática.
+El [registro local de modelos en código](../models/registry.json) identifica los artefactos OD003 y M8 mediante ruta, versión y SHA-256 del texto fuente con finales LF canónicos, y documenta sus firmas. El script reproducible verifica esos hashes antes de ejecutarlos. M2 es la primera referencia del contrato experimental OD003; M1 permanece separado. M2–M4 ajustan la transformación durante cada consulta; no se distribuyen pesos entrenados serializados. M8 se ajusta en memoria en la prueba de ejemplo. No hay champion en producción ni promoción automática.
 
 ## Datos, ajuste e inferencia
 

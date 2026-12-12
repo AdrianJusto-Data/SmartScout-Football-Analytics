@@ -19,7 +19,7 @@ El segundo comando ejecuta el ajuste de normalización/redundancia de M2–M4 en
 | Elemento | Ruta / evidencia |
 |---|---|
 | Ficha y limitaciones | [Model card](model-card.md) |
-| Registro de artefactos, huellas y firmas | [Registry](../models/registry.json) |
+| Registro de artefactos, huellas SHA-256 de texto canónico (LF) y firmas | [Registry](../models/registry.json) |
 | Notebook ejecutado | [Análisis de caso](../notebooks/01_scouting_evidence.ipynb): salidas capturadas al ejecutar sus celdas Python; test de reproducción de salidas. |
 | Ajuste e inferencia batch | [evaluate_demo.py](../scripts/evaluate_demo.py) |
 | Quality gate Windows | [Workflow](../.github/workflows/mlops-evidence.yml), pruebas, lint acotado a scripts/tests y ejecución batch. |

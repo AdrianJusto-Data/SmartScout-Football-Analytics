@@ -56,5 +56,6 @@
     "sha256": "45a5c99edc2048ba2dc3331f88549e36be960879f7c88ce33d4f212ed5969ad9",
     "scope": "60 invented event-only profiles; no historical records"
   },
-  "version_policy": "Changing an artifact or fixture requires a new registry version and hash, review of model card, and passing reproducibility tests; no automatic promotion."
+  "version_policy": "Changing an artifact or fixture requires a new registry version and hash, review of model card, and passing reproducibility tests; no automatic promotion.",
+  "digest_policy": "SHA-256 of UTF-8 source bytes with CRLF normalized to LF; no other normalization permitted."
 }

@@ -33,7 +33,9 @@ class RankingQualityError(ValueError):
 
 
 def digest(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    # Git for Windows may materialize tracked text with CRLF. Hash canonical
+    # UTF-8 source bytes, allowing only that line-ending equivalence.
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def load_registered_engine():

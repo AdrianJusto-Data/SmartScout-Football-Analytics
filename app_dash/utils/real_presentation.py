@@ -239,7 +239,7 @@ def format_metric(value, key):
     if key=='activity_per100': return f'{value:.2f}'
     return f'{value:,}'
 
-def od003_tables(rows):
+def od003_tables(rows, reference_rows=None):
     from dash import html
     from utils.od003_presentation import metric_groups
     private = all(r.get('schema')=='wyscout-functional-v1' for r in rows)
@@ -251,12 +251,17 @@ def od003_tables(rows):
     visual = []
     for key in metrics:
         vals = [g[main_key][key] for g in groups]
-        maximum = max((v for v in vals if v is not None),default=0)
+        comparison_values = vals
+        if len(rows)==1 and reference_rows is not None:
+            selected=rows[0]
+            cohort=[r for r in reference_rows if r.get('position_group')==selected.get('position_group') and r.get('season')==selected.get('season')]
+            comparison_values=vals+[(r.get('activity_per100',{}).get(key) if private else r.get(key)) for r in cohort]
+        maximum = max((v for v in comparison_values if v is not None),default=0)
         visual.append(html.Div([html.Strong(OD003_LABELS[key]),*[html.Div([
             html.Span(row['player_name'],className='ss-bar-label'),
             html.Div(html.Div(style={'width':f'{100*v/maximum if v is not None and maximum else 0:.2f}%','background':'#e1bd73' if i==0 else '#6ea8d8'},className='ss-metric-fill'),className='ss-metric-track'),
             html.Strong(format_metric(v,main_key))],className='ss-metric-row') for i,(row,v) in enumerate(zip(rows,vals))]],className='ss-metric-group'))
-    sections = [panel('Perfil de actividad',[html.P('Por 100 eventos aceptados' if private else 'Conteos ficticios de temporada. Escala relativa dentro de cada métrica.'),*visual])]
+    sections = [panel('Perfil de actividad',[html.P(('Por 100 eventos aceptados. ' if private else 'Conteos ficticios de temporada. ')+('Barras respecto al máximo observado en la misma posición y temporada; no son percentiles.' if len(rows)==1 and reference_rows is not None else 'Escala relativa al mayor valor de los perfiles comparados en cada métrica.')),*visual])]
     for key,title in [('activity','Actividad acumulada'),('efficiency','Ratios de eficiencia')]+([('activity_per100','Actividad por 100 eventos aceptados')] if private else []):
         sections.append(panel(title,[html.Table([
             html.Thead(html.Tr([html.Th('Métrica',scope='col')]+[html.Th(r['player_name'],scope='col') for r in rows])),
@@ -288,7 +293,7 @@ def register_callbacks(kind, *, row_provider=presentation_rows):
         def render(rid):
             row=select_record(row_provider(),rid)
             if row is None: return panel('Ficha',[html.P('Selecciona un registro válido.')])
-            return html.Div([profile_card(row),od003_tables([row])])
+            return html.Div([profile_card(row),od003_tables([row],reference_rows=row_provider())])
     elif kind=='compare':
         @callback(Output('ind-compare-result','children'),Input('ind-a','value'),Input('ind-b','value'))
         def render(a,b):

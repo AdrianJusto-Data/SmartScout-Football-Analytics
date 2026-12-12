@@ -28,7 +28,7 @@ jobs:
           app=dash.Dash(__name__,use_pages=True,pages_folder='')
           from pages import metodologia
           encoded=to_json(metodologia.layout())
-          for good in ('Wyscout', 'ficticios', '2.690', 'M8', 'M14', 'M16', 'M11', 'HOLD', '240'):
+          for good in ('Wyscout', 'ficticios', '2.690', 'M8', 'M14', 'M16', 'M11', 'sin despliegue', '240'):
               assert good in encoded, ('missing',good)
           for forbidden in ('Transfermarkt', 'ScraperFC', 'scouting_dataset_RAW', 'Familia correcta', '49/51', '36/51', '51 casos del ground truth'):
               assert forbidden not in encoded, ('stale source claim',forbidden)

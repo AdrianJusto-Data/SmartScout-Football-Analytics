@@ -1,16 +1,28 @@
 # SmartScout · Football Analytics
 
+[English](README_EN.md)
+
 **Scouting basado en datos | Python · Machine Learning · Plotly Dash**
+
+**SmartScout 1.0** · Aplicación local de analítica futbolística con demostración interactiva y evaluación científica documentada.
 
 Herramienta de apoyo al scouting que identifica perfiles futbolísticos estadísticamente comparables mediante similitud coseno, normalización y ponderaciones configurables. Proyecto de Fin de Máster y portafolio de analítica de datos de Adrian Justo Carballal.
 
-![Python](https://img.shields.io/badge/Python-3.13.5-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.13.x-3776AB?logo=python&logoColor=white)
 ![NumPy](https://img.shields.io/badge/NumPy-Scientific%20computing-013243?logo=numpy)
 ![Dash](https://img.shields.io/badge/Plotly-Dash-3D4E81?logo=plotly)
 ![GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
-![Estado](https://img.shields.io/badge/Estado-Integraci%C3%B3n%20final-orange)
+![Estado](https://img.shields.io/badge/Versi%C3%B3n-1.0-blue)
 
 [Portfolio](https://adrianjusto-data.github.io/) · [LinkedIn](https://www.linkedin.com/in/adrian-justo-carballal/)
+
+## Empieza en un minuto
+
+1. Extrae el ZIP en Windows x64 e instala [Python 3.13 de 64 bits](https://www.python.org/downloads/windows/) si aún no lo tienes.
+2. Haz doble clic en **`Abrir-SmartScout.bat`**. La primera ejecución prepara las dependencias; las siguientes reutilizan el entorno.
+3. SmartScout abre el navegador automáticamente. Puedes empezar por Scouting V2 y navegar por los demás módulos.
+
+No requiere cuenta, hosting, datos externos ni configuración manual del puerto. La muestra usa perfiles ficticios para permitir una distribución reproducible respetando la privacidad de los datos históricos.
 
 ## Qué responde SmartScout
 
@@ -21,7 +33,7 @@ Herramienta de apoyo al scouting que identifica perfiles futbolísticos estadís
 
 ## Vistazo al producto
 
-Capturas sintéticas en modo oscuro nativo. M4 corresponde al candidato de desarrollo, no a una garantía de disponibilidad en la distribución M1.
+Capturas sintéticas en modo oscuro nativo. La captura de M4 ilustra el panel de ponderaciones del entorno de desarrollo; no representa una función habilitada en la demostración M1.
 
 ### Inicio
 
@@ -43,9 +55,9 @@ Capturas sintéticas en modo oscuro nativo. M4 corresponde al candidato de desar
 
 ![Similitud M1](docs/screenshots/similarity-M1.png)
 
-### Ponderaciones M4 (candidato de desarrollo)
+### Ponderaciones M4 (evaluación de desarrollo)
 
-![Ponderaciones M4 (candidato de desarrollo)](docs/screenshots/weights-M4.png)
+![Ponderaciones M4 (evaluación de desarrollo)](docs/screenshots/weights-M4.png)
 
 ## Resultados y escala
 
@@ -55,12 +67,12 @@ Capturas sintéticas en modo oscuro nativo. M4 corresponde al candidato de desar
 | Eventos aceptados | 2.832.753 |
 | Perfiles derivados | 2.690 |
 | Perfiles elegibles en evaluación experimental | 1.914 |
-| Consultas holdout del candidato | 785 |
+| Consultas holdout de la evaluación | 785 |
 | Rankings experimentales | 3.140 |
 | Comparaciones modelo-puntuación mediante oráculos escalares acotados | 5.645 |
 | Métodos de prueba canónicos aceptados (proyecto de desarrollo) | 240 |
 
-Las 5.645 comparaciones corresponden a M2 (3.387), M3 (1.129) y M4 (1.129); no equivalen a jugadores únicos ni a métodos de prueba. Los oráculos comparten preparación de datos y cubren consultas acotadas. Las cifras describen evidencias de componentes y experimentos, no una certificación del producto integrado. De los 240 métodos, 39 son incrementales de OD008 (35 científicos y 4 de interfaz), aceptados en alcance sintético/de componentes; no implican integración ni certificación de la demo distribuida. Estado: integración final.
+Las 5.645 comparaciones corresponden a M2 (3.387), M3 (1.129) y M4 (1.129); no equivalen a jugadores únicos ni a métodos de prueba. Los oráculos comparten preparación de datos y cubren consultas acotadas. Las cifras documentan la evaluación científica y los controles de componentes. De los 240 métodos, 39 corresponden a extensiones sintéticas y de interfaz (35 científicos y 4 de interfaz).
 
 ## Fuentes de datos
 
@@ -87,11 +99,22 @@ flowchart LR
 | M3 | Comparación posicional y ponderación experimental por redundancia |
 | M4 | Comparación posicional con pesos configurables |
 
+### Scouting V2 · Centro de decisión deportiva
+
+| Modelo | Disponibilidad en la versión 1.0 |
+|---|---|
+| M8 | Arquetipos mediante clustering, demostración ficticia |
+| M14 | Recomendación híbrida multicriterio, demostración ficticia |
+| M16 | Compatibilidad con requisitos tácticos declarados, demostración ficticia |
+| M11, M12, M13 | Investigación; sin activación real ni distribución de modelos entrenados |
+
+Scouting V2 reúne estos paneles interactivos en una demostración local con perfiles ficticios. El modo M1 permanece independiente para reproducir su baseline. M8, M14 y M16 ilustran las técnicas analíticas: no estiman rendimientos futuros, valores de mercado ni estabilidad de clusters sobre jugadores reales.
+
 OD003 utiliza actividad por 100 eventos aceptados y ratios con denominadores válidos, no productividad por 90 minutos. Los minutos no verificados permanecen ausentes. La normalización experimental se ajusta con datos de entrenamiento; Italia, Francia y Alemania forman el entrenamiento, Inglaterra y España el holdout. Los modelos no predicen valor de mercado ni éxito de fichaje.
 
 ## Resultados comparativos
 
-Coincidencia media del Top 10 del candidato experimental:
+Coincidencia media del Top 10 de la evaluación experimental:
 
 | Familia | M2/M3 | M3/M4 uniforme | M4 uniforme/personalizado |
 |---|---:|---:|---:|
@@ -105,19 +128,22 @@ La coincidencia mide sensibilidad de rankings, no precisión de scouting. M3 com
 
 - ETL con controles de integridad, atribución y exclusiones.
 - Dependencias fijadas y verificadas mediante hashes.
-- Pruebas unitarias, integración HTTP, Edge y oráculos numéricos.
+- Pruebas de componentes, oráculos numéricos y comprobaciones HTTP; evidencia focalizada de Scouting V2 y su aislamiento respecto a M1.
 - Distribución Windows de la demo sintética con instalador y launcher local.
 
-## Instalación y uso de la demo sintética (Windows)
+## Instalación y uso local (Windows)
 
-Requisitos: Windows x64, Python 3.13.5 x64 con lanzador `py` y conexión a Internet para instalar dependencias.
+**Requisitos:** Windows x64, CPython 3.13 x64 (cualquier revisión 3.13.x estándar) con lanzador `py` o `python` en PATH, y conexión a Internet para la primera instalación de dependencias.
 
-1. Descarga el ZIP de este repositorio y extrae su contenido.
-2. Ejecuta `install.bat` desde la carpeta extraída.
-3. Una vez completada la instalación, ejecuta `start-m1-demo.bat`.
-4. Abre http://127.0.0.1:8051/similitud si el navegador no se abre automáticamente.
+| Archivo | Para qué sirve |
+|---|---|
+| **`Abrir-SmartScout.bat`** | Prepara el entorno si hace falta y abre Scouting V2 automáticamente. |
+| `start-m1-demo.bat` | Abre la demostración independiente del baseline M1. |
+| `install.bat` | Instalación o reparación manual con dependencias fijadas y hashes. |
 
-La demo usa perfiles ficticios, no requiere el dataset privado y se ejecuta únicamente en el equipo local. La instalación de dependencias y la inicialización HTTP del candidato han sido verificadas en Windows mediante GitHub Actions en el repositorio de desarrollo privado. La regresión del candidato sin fondos gráficos de procedencia no acreditada también ha superado la validación Windows del candidato de desarrollo. Estas pruebas HTTP no acreditan por sí solas la interacción completa en navegador. La galería incluye M1 y el panel de ponderaciones M4 de un candidato de desarrollo separado. Existen evidencias de interacción sintética M2–M4 en ese candidato; no certifican que todos los modelos estén habilitados en esta distribución. 
+Si el navegador no se abre, usa [Scouting V2](http://127.0.0.1:8050/scouting-v2) o [M1](http://127.0.0.1:8051/similitud). Mantén abierta la ventana del servidor; pulsa Ctrl+C para detenerlo. Si el puerto está ocupado, cierra primero la instancia anterior. Solo se escucha en la dirección local 127.0.0.1.
+
+La validación histórica incluye instalación y HTTP en Windows, además de una comprobación focalizada de Scouting V2 en Linux (renderizado, puntuaciones ilustrativas y exclusiones, aislamiento de M1 y bloqueo de datos reales). No equivale a una certificación exhaustiva de todas las interacciones en navegador.
 
 ## Limitaciones
 
@@ -127,13 +153,17 @@ Se excluyeron 238.642 eventos (7,77 %); 226.039 no se asignaron a perfiles. Pers
 
 Data engineering · Python · NumPy · Feature engineering · Machine Learning no supervisado · Data quality · Dash · Testing · CI/CD · Reproducibilidad · Football analytics.
 
+## Evolución del proyecto
+
+La arquitectura permite incorporar nuevas fuentes con derechos verificados, métricas ajustadas por exposición y validaciones longitudinales en futuras versiones. La versión 1.0 no requiere esas ampliaciones para su alcance actual.
+
 ## English summary
 
 SmartScout is a football scouting analytics project built with Python, NumPy and Plotly Dash. It explores statistical player similarity through cosine similarity, positional cohorts and configurable feature weights. The development project has 240 accepted canonical test methods, including 39 incremental synthetic/component methods (35 science and 4 UI); these are not an integrated certification of the distributed demo. The local Windows demo uses fictional profiles; the historical Wyscout-derived evaluation dataset is not distributed here. Historical score reconciliation is partial (ten discrepancies remain). Exact source-version attribution and data usage rights remain unverified; the MIT code license does not extend to third-party data.
 
-The reported experimental results cover 2,690 derived profiles and 5,645 bounded model-score comparisons, not a fully certified integrated product. Exposure-adjusted per-90 metrics are not claimed. The additional research models are outside this baseline demo and are not represented as validated capabilities.
+The study reports 2,690 derived profiles and 5,645 bounded model-score comparisons. Scouting V2 includes fictional M8 clustering, M14 hybrid recommendation and M16 declared tactical-fit panels. M11–M13 remain research directions, not trained or validated real-data products. Exposure-adjusted per-90 metrics are not claimed.
 
-To run the synthetic demo on Windows x64, install Python 3.13.5 x64, extract the repository ZIP, run `install.bat`, then `start-m1-demo.bat`. Open http://127.0.0.1:8051/similitud if necessary. Third-party data rights are separate from the MIT code license.
+On Windows x64 with CPython 3.13 x64, extract the ZIP and double-click `Abrir-SmartScout.bat`. Dependencies are installed on demand and the browser opens locally. Use `start-m1-demo.bat` for the independent M1 baseline. See the [English README](README_EN.md) for the full overview.
 
 ## Contacto profesional / Professional contact
 
@@ -147,4 +177,4 @@ To run the synthetic demo on Windows x64, install Python 3.13.5 x64, extract the
 
 Consulta [LICENSE](LICENSE) para las condiciones aplicables al proyecto. Los datos de terceros conservan sus propias condiciones.
 
-*Proyecto académico y de portafolio. Borrador de presentación previo a la aceptación integrada.*
+*SmartScout 1.0 · Proyecto de Fin de Máster y portafolio de analítica futbolística.*

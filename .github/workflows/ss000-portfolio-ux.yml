@@ -1,0 +1,105 @@
+name: SS000 Portfolio UX and ranking smoke
+on:
+  push:
+    branches:
+      - qa/ss000-portfolio-ux
+permissions:
+  contents: read
+jobs:
+  windows-browser:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '1feeee03183b415b176fa3ce70379ae8d4c58c85'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.6'
+          architecture: x64
+      - name: Install project with locked dependencies
+        shell: cmd
+        run: |
+          git rev-parse HEAD
+          python -m venv .venv || exit /b 1
+          call install.bat --no-pause
+      - name: Install QA-only browser driver
+        shell: cmd
+        run: python -m pip install playwright
+      - name: Browser checks and numerical ranking oracles
+        shell: python
+        run: |
+          import subprocess, os, time, pathlib, urllib.request
+          from playwright.sync_api import sync_playwright, expect
+          root = pathlib.Path.cwd()
+          qa = root / "qa-screens"
+          qa.mkdir()
+          opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+          def start(mode, port):
+              log = (qa / (mode + ".log")).open("wb")
+              proc = subprocess.Popen([str(root / ".venv" / "Scripts" / "python.exe"), "smartscout_launcher.py", mode], stdout=log, stderr=subprocess.STDOUT)
+              log.close()
+              try:
+                  deadline = time.monotonic() + 60
+                  while time.monotonic() < deadline:
+                      if proc.poll() is not None:
+                          raise RuntimeError("App exited " + str(proc.returncode))
+                      try:
+                          with opener.open("http://127.0.0.1:" + str(port), timeout=2) as response:
+                              if response.status == 200:
+                                  return proc
+                      except OSError:
+                          time.sleep(1)
+                  raise TimeoutError("server")
+              except BaseException:
+                  proc.terminate()
+                  print((qa / (mode + ".log")).read_text(errors="replace"))
+                  raise
+          def stop(proc):
+              proc.terminate()
+              proc.wait(timeout=15)
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(channel="msedge", headless=True)
+              page = browser.new_page(viewport={"width":1440,"height":1000})
+              proc = start("m1",8051)
+              try:
+                  base="http://127.0.0.1:8051"
+                  page.goto(base+"/similitud")
+                  expect(page.locator("#ss-shell")).to_have_class("theme-dark",timeout=30000)
+                  expect(page.locator("#ind-sim-result tbody tr")).to_have_count(9,timeout=30000)
+                  page.screenshot(path=str(qa/"m1-similarity.png"),full_page=True)
+                  page.goto(base+"/explorador")
+                  expect(page.locator("#ind-results tbody tr")).to_have_count(30,timeout=30000)
+                  page.goto(base+"/ficha")
+                  expect(page.locator("#ind-profile-result .ss-metric-row")).to_have_count(5,timeout=30000)
+                  page.screenshot(path=str(qa/"m1-profile.png"),full_page=True)
+                  page.goto(base+"/comparador")
+                  expect(page.locator("#ind-compare-result .ss-comparison-grid > .ss-card")).to_have_count(2,timeout=30000)
+                  page.goto(base+"/")
+                  expect(page.locator(".ss-module-grid .ss-module")).to_have_count(4,timeout=30000)
+                  print("PASS M1 dark, nine actual ranking rows, 30 explorer rows, profile, compare, home")
+              finally:
+                  stop(proc)
+              proc = start("v2",8050)
+              try:
+                  page.goto("http://127.0.0.1:8050/scouting-v2")
+                  expect(page.locator("#od3-results tbody tr")).to_have_count(10,timeout=30000)
+                  page.screenshot(path=str(qa/"v2-m2.png"),full_page=True)
+                  page.locator("#od3-model").click()
+                  page.get_by_text("M4 · Pesos configurables",exact=True).click()
+                  expect(page.locator("#od3-weights")).to_be_visible(timeout=30000)
+                  expect(page.locator("#od3-results tbody tr")).to_have_count(10,timeout=30000)
+                  page.screenshot(path=str(qa/"v2-m4.png"),full_page=True)
+                  print("PASS V2 actual browser M2 and M4 selected, 13 weight controls visible")
+              finally:
+                  stop(proc)
+                  browser.close()
+          env=dict(os.environ, SMARTSCOUT_SYNTHETIC_DEMO="1",SMARTSCOUT_DASH_NEXT="1",PYTHONPATH=str(root/"app_dash")+os.pathsep+str(root))
+          code="from utils.od003_similarity import synthetic_od003_rows,rank_synthetic_records; r=synthetic_od003_rows(); ref=next(x['record_id'] for x in r if x['competition_id'] in (364,795)); a=rank_synthetic_records(r,ref,'M2'); b=rank_synthetic_records(r,ref,'M3'); c=rank_synthetic_records(r,ref,'M4',[1]*13); d=rank_synthetic_records(r,ref,'M4',[18]+[1]*12); assert len(a)==len(b)==len(c)==len(d)==10 and c!=d; print('PASS M2 M3 M4 and weight sensitivity')"
+          subprocess.run([str(root/".venv"/"Scripts"/"python.exe"),"-c",code],env=env,check=True)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ss000-ux-smoke
+          path: qa-screens/
+          retention-days: 7

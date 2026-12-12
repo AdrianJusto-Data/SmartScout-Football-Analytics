@@ -16,7 +16,7 @@ Herramienta de apoyo al scouting que identifica perfiles futbolísticos estadís
 
 [Portfolio](https://adrianjusto-data.github.io/) · [LinkedIn](https://www.linkedin.com/in/adrian-justo-carballal/)
 
-## Empieza en un minuto
+## Inicio rápido
 
 1. Extrae el ZIP en Windows x64 e instala [Python 3.13 de 64 bits](https://www.python.org/downloads/windows/) si aún no lo tienes.
 2. Haz doble clic en **`Abrir-SmartScout.bat`**. La primera ejecución prepara las dependencias; las siguientes reutilizan el entorno.
@@ -33,31 +33,24 @@ No requiere cuenta, hosting, datos externos ni configuración manual del puerto.
 
 ## Vistazo al producto
 
-Capturas sintéticas en modo oscuro nativo. La captura de M4 ilustra el panel de ponderaciones del entorno de desarrollo; no representa una función habilitada en la demostración M1.
-
-### Inicio
-
-![Inicio](docs/screenshots/home.png)
-
-### Explorador
-
-![Explorador](docs/screenshots/explorer.png)
-
-### Ficha de jugador
-
-![Ficha de jugador](docs/screenshots/profile.png)
+Capturas facilitadas por el autor: perfiles ficticios. Se muestran los módulos profesionales con sus resultados de ejemplo, en modo oscuro y claro.
 
 ### Comparador
+![Comparador de jugadores](docs/screenshots/comparador.webp)
 
-![Comparador](docs/screenshots/compare.png)
+### Recomendaciones
+![Recomendaciones de fichaje](docs/screenshots/recomendaciones.webp)
 
-### Similitud M1
+### Ficha de jugador
+![Ficha de jugador](docs/screenshots/ficha-jugador.webp)
 
-![Similitud M1](docs/screenshots/similarity-M1.png)
+### Cross-section
+![Cross-section](docs/screenshots/cross-section.webp)
 
-### Ponderaciones M4 (evaluación de desarrollo)
+### Centro de decisión deportiva
+![Scouting V2](docs/screenshots/scouting-v2.webp)
 
-![Ponderaciones M4 (evaluación de desarrollo)](docs/screenshots/weights-M4.png)
+Las imágenes muestran el diseño de referencia de los módulos. El laboratorio M2–M4 se encuentra en Scouting V2 y utiliza el motor numérico del estudio con perfiles ficticios.
 
 ## Resultados y escala
 
@@ -76,7 +69,23 @@ Las 5.645 comparaciones corresponden a M2 (3.387), M3 (1.129) y M4 (1.129); no e
 
 ## Fuentes de datos
 
-Datos de eventos Wyscout de cinco ligas europeas, con reconciliación parcial y atribución exacta de origen no verificada; persisten diez discrepancias de marcador. El dataset derivado se conserva de forma privada; no se incluye en el repositorio público. La versión histórica M1 se mantiene separada de OD003. La referencia bibliográfica candidata es Pappalardo et al. (2019), [DOI 10.1038/s41597-019-0247-7](https://doi.org/10.1038/s41597-019-0247-7). No se ha verificado la correspondencia exacta con la versión adquirida ni sus condiciones de uso. La licencia MIT cubre el código, no los datos de terceros. La demo distribuida utiliza exclusivamente perfiles ficticios; no se autoriza redistribución de los datos históricos.
+**El dataset derivado se conserva de forma privada; no se incluye en el repositorio público.**
+
+SmartScout se desarrolló a partir de un estudio histórico de eventos futbolísticos de cinco grandes ligas europeas, con datos Wyscout de la temporada 2017/18. La demostración profesional utiliza perfiles ficticios para mostrar los algoritmos y las herramientas de scouting sin redistribuir la base histórica.
+
+Referencia científica: Pappalardo et al. (2019), [A public data set of spatio-temporal match events in soccer competitions](https://doi.org/10.1038/s41597-019-0247-7). La edición privada conserva metadatos de atribución y controles de integridad. La licencia MIT se aplica al código; los datos de terceros se rigen por sus propias condiciones. Consulta la [metodología y calidad de datos](docs/metodologia-datos.md) para el detalle técnico.
+
+## Evolución respecto al proyecto inicial
+
+| Bloque | Proyecto inicial | SmartScout 1.0 |
+|---|---|---|
+| Datos | Pipeline histórico y métricas de rendimiento | Dataset de eventos privado, control de exclusiones e identidad por jugador/equipo/temporada; 2.690 perfiles |
+| Similitud | Comparación coseno y perfiles de rol | M1 conservado; M2 global, M3 posicional y M4 configurable, con 13 variables del estudio |
+| Evaluación | Comparación exploratoria | Entrenamiento y holdout por ligas; 785 consultas, 3.140 rankings y 5.645 contrastes numéricos |
+| Decisión deportiva | Priorización heurística | Centro de decisión configurable, desglose de contribuciones y exclusiones; M8, M14 y M16 ilustrativos |
+| Entrega | Aplicación y scripts de análisis | Dos ediciones separadas, arranque local de un clic, lock con hashes y controles reproducibles |
+
+**Prueba la diferencia:** desde Scouting V2, elige M2, M3 o M4, cambia un peso y observa cómo cambia el ranking. La edición privada permite aplicar los tres modelos a los perfiles históricos autorizados para evaluación.
 
 ## Arquitectura
 
@@ -95,9 +104,9 @@ flowchart LR
 | Modelo | Enfoque |
 |---|---|
 | M1 | Baseline histórico congelado, demostración separada |
-| M2 | Similitud coseno con normalización global |
-| M3 | Comparación posicional y ponderación experimental por redundancia |
-| M4 | Comparación posicional con pesos configurables |
+| M2 | Similitud coseno con normalización global; interactivo en Scouting V2 |
+| M3 | Comparación posicional y ponderación experimental por redundancia; interactivo |
+| M4 | Comparación posicional con 13 pesos configurables; interactivo |
 
 ### Scouting V2 · Centro de decisión deportiva
 
@@ -108,7 +117,7 @@ flowchart LR
 | M16 | Compatibilidad con requisitos tácticos declarados, demostración ficticia |
 | M11, M12, M13 | Investigación; sin activación real ni distribución de modelos entrenados |
 
-Scouting V2 reúne estos paneles interactivos en una demostración local con perfiles ficticios. El modo M1 permanece independiente para reproducir su baseline. M8, M14 y M16 ilustran las técnicas analíticas: no estiman rendimientos futuros, valores de mercado ni estabilidad de clusters sobre jugadores reales.
+Scouting V2 reúne el laboratorio M2–M4, ejecutado sobre 60 perfiles ficticios con el motor numérico del estudio, y los paneles M8, M14 y M16. El modo M1 permanece independiente para reproducir su baseline. M8, M14 y M16 ilustran las técnicas analíticas: no estiman rendimientos futuros, valores de mercado ni estabilidad de clusters sobre jugadores reales.
 
 OD003 utiliza actividad por 100 eventos aceptados y ratios con denominadores válidos, no productividad por 90 minutos. Los minutos no verificados permanecen ausentes. La normalización experimental se ajusta con datos de entrenamiento; Italia, Francia y Alemania forman el entrenamiento, Inglaterra y España el holdout. Los modelos no predicen valor de mercado ni éxito de fichaje.
 
@@ -147,7 +156,7 @@ La validación histórica incluye instalación y HTTP en Windows, además de una
 
 ## Limitaciones
 
-Se excluyeron 238.642 eventos (7,77 %); 226.039 no se asignaron a perfiles. Persisten diez discrepancias de marcador, una convención de autogoles provisional y una atribución de asistencias provisional. OD003 está aceptado únicamente para evaluación descriptiva privada controlada. No se afirma que la similitud demuestre infravaloración económica, rendimiento futuro o superioridad predictiva. No se inventan minutos ni denominadores.
+La evaluación histórica es descriptiva: no atribuye probabilidades de éxito de fichaje ni valor económico y no utiliza minutos sin validar. Los controles de exclusión, reconciliación y convenciones metodológicas se documentan en [Metodología y calidad de datos](docs/metodologia-datos.md).
 
 ## Competencias demostradas
 
@@ -159,9 +168,9 @@ La arquitectura permite incorporar nuevas fuentes con derechos verificados, mét
 
 ## English summary
 
-SmartScout is a football scouting analytics project built with Python, NumPy and Plotly Dash. It explores statistical player similarity through cosine similarity, positional cohorts and configurable feature weights. The development project has 240 accepted canonical test methods, including 39 incremental synthetic/component methods (35 science and 4 UI); these are not an integrated certification of the distributed demo. The local Windows demo uses fictional profiles; the historical Wyscout-derived evaluation dataset is not distributed here. Historical score reconciliation is partial (ten discrepancies remain). Exact source-version attribution and data usage rights remain unverified; the MIT code license does not extend to third-party data.
+SmartScout is a football scouting analytics project built with Python, NumPy and Plotly Dash. It explores statistical player similarity through cosine similarity, positional cohorts and configurable feature weights. The development project has 240 accepted canonical test methods, including 39 incremental synthetic/component methods (35 science and 4 UI); these are not an integrated certification of the distributed demo. The local Windows demo uses fictional profiles; the historical Wyscout-derived evaluation dataset is not distributed here. The derived historical dataset is retained privately; the MIT code license does not extend to third-party data. Technical data-quality and provenance details are documented separately.
 
-The study reports 2,690 derived profiles and 5,645 bounded model-score comparisons. Scouting V2 includes fictional M8 clustering, M14 hybrid recommendation and M16 declared tactical-fit panels. M11–M13 remain research directions, not trained or validated real-data products. Exposure-adjusted per-90 metrics are not claimed.
+The study reports 2,690 derived profiles and 5,645 bounded model-score comparisons. Scouting V2 runs M2–M4 on fictional profiles, plus illustrative M8 clustering, M14 hybrid recommendation and M16 declared tactical-fit panels. M11–M13 remain research directions, not trained or validated real-data products. Exposure-adjusted per-90 metrics are not claimed.
 
 On Windows x64 with CPython 3.13 x64, extract the ZIP and double-click `Abrir-SmartScout.bat`. Dependencies are installed on demand and the browser opens locally. Use `start-m1-demo.bat` for the independent M1 baseline. See the [English README](README_EN.md) for the full overview.
 

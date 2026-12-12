@@ -77,3 +77,23 @@
 #ss-shell .ss-context-actions { display:flex; flex-wrap:wrap; gap:12px; margin:16px 0; }
 
 /* Explorer: let Dash conditional inline colors win over generic dark rules. */
+
+/* Consistent analysis tables and dashboard card layout, in both local editions. */
+#ss-shell .ss-analysis-hero { padding:24px 28px; }
+#ss-shell .ss-analysis .ss-filters-row { align-items:end; }
+#ss-shell .ss-analysis-table { width:100%; border-collapse:collapse; font-size:.95rem; }
+#ss-shell .ss-analysis-table th { text-align:left; padding:12px; background:var(--bg-main); color:var(--primary); }
+#ss-shell .ss-analysis-table td { padding:12px; border-bottom:1px solid var(--border-color); }
+#ss-shell .ss-analysis-table a { color:var(--primary); font-weight:650; }
+#ss-shell .ss-analysis .ss-kpi-grid { margin-bottom:20px; }
+#ss-shell .ss-comparison-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:18px; }
+#ss-shell .ss-metric-group { margin:12px 0 18px; }
+#ss-shell .ss-metric-row { display:grid; grid-template-columns:minmax(110px,1fr) minmax(90px,3fr) 80px; gap:12px; align-items:center; margin:8px 0; }
+#ss-shell .ss-metric-track { height:10px; border-radius:7px; background:var(--border-color); overflow:hidden; }
+#ss-shell .ss-metric-fill { height:100%; background:#c7a057; border-radius:7px; }
+#ss-shell .ss-ranked-score { display:grid; grid-template-columns:minmax(90px,1fr) 72px; align-items:center; gap:14px; }
+#ss-shell .ss-weight-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:12px; margin:14px 0; }
+#ss-shell .ss-weight-grid label { display:block; margin-bottom:6px; font-weight:600; }
+#ss-shell .ss-weight-grid input { width:100%; padding:8px; box-sizing:border-box; border-radius:6px; }
+#ss-shell .ss-status-band { padding:9px 18px; font-size:.86rem; text-align:center; font-weight:600; color:var(--text-muted); }
+@media(max-width:650px){#ss-shell .ss-metric-row {grid-template-columns:100px minmax(60px,1fr) 65px;gap:8px;} #ss-shell .ss-analysis-table {font-size:.86rem;} #ss-shell .ss-analysis-table td{padding:7px;}}

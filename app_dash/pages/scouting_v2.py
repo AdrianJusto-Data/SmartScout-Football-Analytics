@@ -60,13 +60,19 @@ def layout(**kwargs):
     if not ACTIVE:
         return html.Div("No disponible")
     from utils.od008_synthetic_ui import synthetic_panels
+    from utils.od003_similarity import synthetic_od003_rows
+    from utils.od003_similarity_ui import layout as similarity_layout
     opts=options()
+    default_role=next(iter(opts["roles"]))
     return html.Div([
         html.Div([html.H1("Centro de decisión deportiva"),html.P("Scouting V2 · DEMO SINTÉTICA — puntuaciones ilustrativas, no predicciones reales")],style={"background":"#14263e","color":"#fff","padding":"22px","borderRadius":"12px","marginBottom":"18px"}),
+        html.Div([html.Div([html.Div(value,className="value"),html.Div(label,className="label")],className="ss-kpi") for value,label in [("3.071.395","Eventos procesados · estudio histórico"),("2.690","Perfiles derivados · estudio histórico"),("5.645","Comparaciones verificadas"),("M2–M4","Modelos ejecutables en esta demo")]],className="ss-kpi-grid"),
+        similarity_layout(synthetic_od003_rows(),synthetic=True),
+        html.H2("Estrategia de contratación · perfiles ficticios"),
         html.Div([
             html.Div([html.H3("01 · Necesidad deportiva"),html.Label("Escenario"),
                 dcc.Dropdown([{"label":"Perfiles ficticios","value":"fictional"},{"label":"Sin perfiles","value":"empty"}],"fictional",id="dn-scenario",clearable=False),
-                html.Label("Rol"),dcc.Dropdown([{"label":k.replace("_"," "), "value":k} for k in opts["roles"]],id="dn-role"),
+                html.Label("Rol"),dcc.Dropdown([{"label":k.replace("_"," "), "value":k} for k in opts["roles"]],value=default_role,id="dn-role"),
                 control("budget","Presupuesto máximo (M€)",1,50,0.5), html.Small("La barra cubre 0–50 M€. Para cantidades superiores utiliza la entrada precisa.")],style=PANEL),
             html.Div([html.H3("02 · Estrategia de contratación"),
                 *[control("weight-"+k,LABELS[k]+" (%)",opts["preset"][k]*100,100,1) for k in LABELS],
@@ -75,7 +81,7 @@ def layout(**kwargs):
         ],style={**GRID,"gridTemplateColumns":"repeat(auto-fit,minmax(min(100%,260px),1fr))","alignItems":"start"}),
         html.Button("Evaluar candidatos",id="dn-apply",n_clicks=0,style={"background":GOLD,"color":"#14263e","fontWeight":700,"padding":"12px 24px","border":0,"borderRadius":"8px","margin":"18px 0"}),
         html.P("Los resultados se eliminan al cambiar la configuración. Pulsa Evaluar candidatos para actualizar."),
-        html.Div(id="dn-results",role="status"), methodology_table(), synthetic_panels()
+        html.Div(evaluate(0,"fictional",default_role,1,*[opts["preset"][k]*100 for k in LABELS]),id="dn-results",role="status"), methodology_table(), synthetic_panels()
     ],style={"fontSize":"16px","width":"100%","maxWidth":"none","margin":"auto"})
 
 def bar(value):
@@ -122,6 +128,9 @@ def dispatch_evaluation(n, scenario, role, budget, *values):
     return evaluate(n, scenario, role, budget, *values)
 
 if ACTIVE:
+    from utils.od003_similarity import synthetic_od003_rows, rank_synthetic_records
+    from utils.od003_similarity_ui import register as register_similarity
+    register_similarity(synthetic_od003_rows,ranker=rank_synthetic_records,synthetic=True)
     register_page(__name__, path="/scouting-v2", name="Scouting V2")
     callback(Output("dn-results","children"), Input("dn-apply","n_clicks"),
              Input("dn-scenario","value"), Input("dn-role","value"), Input("dn-budget","value"),

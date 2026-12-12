@@ -1,4 +1,4 @@
-"""Metodología visible del candidato SmartScout: alcance real y demo sintética."""
+"""Metodología visible de SmartScout: alcance real y demo sintética."""
 import dash
 from dash import html, dcc
 
@@ -37,9 +37,9 @@ La actividad OD003 puede expresarse por **100 eventos aceptados**, pero no como 
 | Modelo | Estado y límites |
 |---|---|
 | M1 | Baseline histórico congelado; launcher independiente con fixture sintético |
-| M2 | Similitud coseno con normalización global, evaluada experimentalmente |
-| M3 | Comparación posicional con ponderación exploratoria por redundancia |
-| M4 | Ponderación configurable por familias posicionales; evidencia experimental |
+| M2 | Similitud coseno con normalización global; demostración interactiva y evaluación histórica |
+| M3 | Comparación posicional con ponderación exploratoria por redundancia; demostración interactiva |
+| M4 | Ponderación configurable por familias posicionales; demostración interactiva |
 | M8 | Clustering exploratorio con 13 dimensiones: **solo demostración ficticia** en Scouting V2 |
 | M14 | Ranking multicriterio con pesos declarados: **solo demostración ficticia** en Scouting V2 |
 | M16 | Encaje descriptivo con intervalos y tolerancias declaradas: **solo demostración ficticia** en Scouting V2 |
@@ -51,20 +51,20 @@ En M14 y M16 los criterios activos ausentes generan exclusiones explícitas; no 
 
 En el desarrollo existen **240 métodos de prueba canónicos aceptados**, incluidos 39 incrementales sintéticos o de componentes. No equivalen a 240 pruebas de aceptación del producto integrado. La comparación experimental utiliza entrenamiento en Italia, Francia y Alemania y holdout en Inglaterra y España. El solapamiento Top 10 indica sensibilidad de rankings, no precisión de scouting.
 
-La demo M1 se abre con el launcher independiente; Scouting V2 utiliza un launcher separado. Ambos funcionan localmente. La validación de dependencias y HTTP no demuestra por sí sola el funcionamiento completo de todas las interacciones en un navegador.
+La demo M1 se abre con el launcher independiente; Scouting V2 incluye el laboratorio interactivo M2–M4 sobre perfiles ficticios, ejecutando el mismo motor del estudio. Ambos funcionan localmente. La validación de dependencias y HTTP no demuestra por sí sola el funcionamiento completo de todas las interacciones en un navegador.
 
 ## Limitaciones y conclusiones
 
 El prototipo sirve para **explorar comparaciones estadísticas auditables**, formular hipótesis y explicar decisiones de filtrado. No demuestra detección de talento infravalorado, rendimiento futuro, valoración económica ni éxito de fichaje. No deben incorporarse fuentes no autorizadas ni extrapolar resultados ficticios a futbolistas reales.
 
-Consulta la documentación del repositorio para las condiciones de instalación, la atribución pendiente, las restricciones de uso y el estado de aceptación del candidato.
+Consulta la documentación del repositorio para las condiciones de instalación, la atribución pendiente, las restricciones de uso y el alcance técnico de la evaluación.
 """
 
 
 def layout(**_query_parameters):
     return html.Div([
         html.H1("Metodología", className="ss-title"),
-        html.P("Alcance actual, trazabilidad y límites del candidato distribuido.",
+        html.P("Alcance actual, trazabilidad y límites de la aplicación distribuida.",
                className="ss-subtitle"),
         html.Div([
             html.Div([html.Div(value, className="value"),

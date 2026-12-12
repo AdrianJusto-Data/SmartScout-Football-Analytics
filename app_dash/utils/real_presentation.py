@@ -54,6 +54,30 @@ def fixture_rows():
         rows.append(row)
     return validate_rows(rows)
 
+def demo_rows():
+    """Fictional UI examples; keep the six-record contract fixture unchanged."""
+    rows = [{k:v for k,v in row.items() if k != 'record_id'} for row in fixture_rows()]
+    for j in range(24):
+        family = ('DF','MF','FW')[j % 3]
+        i = j + 1
+        shots = 9 + (i*7)%33
+        on_target = 3 + (i*3)%(shots-2)
+        passes = 170 + (i*31)%530
+        minutes = 810 + (i*47)%800
+        row = dict(source='wyscout', season='2017/18', competition_id=1+j%3,
+                   team_id=201+j%6, player_id=101+j,
+                   player_name=f'Perfil ficticio {j+4:02}', team_name=f'Equipo ficticio {201+j%6}',
+                   league_name=f'Liga ficticia {1+j%3}', position_group=family,
+                   age_years=19+j%11, appearances=20+j%7, starts=16+j%5,
+                   minutes=minutes, goals=(i*2)%(on_target+1), assists=(i*5)%13,
+                   shots=shots, shots_on_target=on_target, passes=passes,
+                   accurate_passes=int(passes*(.65+(i%23)/100)), crosses=(i*7)%32,
+                   interceptions=(i*11)%43, fouls=(i*3)%22, yellow_cards=i%6,
+                   red_cards=i%2)
+        rows.append(row)
+    return validate_rows(rows)
+
+
 def prepare_functional_rows(rows):
     """Prepare validated OD003 records for UI; does not activate a dataset."""
     from utils.od003_consumer import validate_rows as validate_functional
@@ -125,7 +149,7 @@ def presentation_rows(*, mode="synthetic", path=None, expected_sha256=None):
         if path is not None or expected_sha256 is not None:
             raise ValueError("Mixed source configuration")
         require_safe_mode()
-        return fixture_rows()
+        return demo_rows()
     if mode == "od003-staging":
         if os.environ.get("SMARTSCOUT_SYNTHETIC_DEMO") == "1":
             raise RuntimeError("OD003 cannot coexist with synthetic mode")
@@ -135,34 +159,9 @@ def presentation_rows(*, mode="synthetic", path=None, expected_sha256=None):
         return prepare_functional_rows(load_rows(path, expected_sha256))
     raise ValueError("Unknown presentation source")
 
-def page_layout(kind, *, staging_rows=None, **query):
-    from dash import html, dcc, dash_table
-    rows = presentation_rows() if staging_rows is None else staging_rows
-    if staging_rows is not None and os.environ.get('SMARTSCOUT_SYNTHETIC_DEMO') == '1':
-        raise RuntimeError('Staging rows cannot coexist with synthetic mode')
-    opts = options(rows)
-    selected = query.get('record')
-    if selected is None:
-        selected = opts[0]['value'] if opts else None
-    elif select_record(rows, selected) is None:
-        selected = None
-    title = {'home':'SmartScout','explorer':'Explorador','profile':'Ficha jugador','compare':'Comparador','similarity':'Similitud'}[kind]
-    children = [html.H1(title,className='ss-title'), html.P('DEMO SINTÉTICA · SSDS-WY-1 · datos ficticios · minutos nominales' if staging_rows is None else 'OD003 · evaluación experimental · actividad por eventos · minutos no validados',className='ss-subtitle')]
-    if kind=='home':
-        children += [html.Div([html.Div([html.Div(str(v),className='value'),html.Div(k,className='label')],className='ss-kpi') for k,v in [('Registros',len(rows)),('Jugadores',len({r['player_id'] for r in rows})),('Competiciones',len({r['competition_id'] for r in rows}))]],className='ss-kpi-grid'),html.Div([dcc.Link(n,href=p,className='home-card ss-module') for n,p in [('Explorador','/explorador'),('Ficha','/ficha'),('Comparador','/comparador'),('Similitud','/similitud')]],className='ss-module-grid')]
-    elif kind=='explorer':
-        children += [html.Div([dcc.Input(id='ind-search',type='text',placeholder='Buscar jugador',debounce=True),dcc.Dropdown(id='ind-league',options=sorted({r['league_name'] for r in rows}),placeholder='Competición'),dcc.Dropdown(id='ind-position',options=sorted({r['position_group'] for r in rows if r['position_group']}),placeholder='Posición')],className='ss-filters-row'),html.Div(id='ind-results', role='status', **{'aria-live':'polite'})]
-    elif kind=='profile':
-        children += [dcc.Dropdown(id='ind-profile',options=opts,value=selected),html.Div(id='ind-profile-result')]
-    elif kind=='compare':
-        children += [dcc.Dropdown(id='ind-a',options=opts,value=selected),dcc.Dropdown(id='ind-b',options=opts,value=opts[-1]['value'] if opts else None),html.Div(id='ind-compare-result')]
-    elif staging_rows is not None:
-        children += [html.P('M1 histórico congelado; similitud experimental pendiente de integración.', role='status')]
-    else:
-        children += [html.P('WY-SIM-1 · similitud descriptiva de conteos de temporada; depende del volumen de juego. No es una predicción ni una métrica por 90 minutos. Misma posición y temporada, mínimo 450 minutos nominales.'),
-                     dcc.Dropdown(id='ind-sim-ref',options=opts,value=selected),
-                     html.Div(id='ind-sim-result')]
-    return html.Div(children)
+POSITION_LABELS = {'DF':'Defensa','MF':'Centrocampista','MD':'Centrocampista','FW':'Delantero','GK':'Portero'}
+def position_label(row):
+    return POSITION_LABELS.get(row.get('position_group'), 'Sin posición')
 
 OD003_LABELS = {
     'goals':'Goles','assists':'Asistencias','shots':'Tiros',
@@ -173,24 +172,105 @@ OD003_LABELS = {
     'shot_accuracy':'Precisión de tiro','conversion':'Conversión',
     'pass_accuracy':'Precisión de pase',
 }
+def kpi(value, label):
+    from dash import html
+    return html.Div([html.Div(str(value),className='value'),html.Div(label,className='label')], className='ss-kpi')
+
+def panel(title, children):
+    from dash import html
+    return html.Section([html.H2(title), *children],className='ss-card')
+
+def field(label, component):
+    from dash import html
+    return html.Div([html.Label(label), component],className='ss-filter')
+
+def default_reference(rows):
+    """Select a complete profile by default, never bypass the M1 eligibility contract."""
+    for row in rows:
+        if row.get('minutes',0) is not None and row['minutes'] >= 450 and all(type(row.get(k)) is int for k in SIM_FEATURES):
+            return row['record_id']
+    return rows[0]['record_id'] if rows else None
+
+def page_layout(kind, *, staging_rows=None, **query):
+    from dash import html, dcc
+    rows = presentation_rows() if staging_rows is None else staging_rows
+    private = staging_rows is not None
+    if private and os.environ.get('SMARTSCOUT_SYNTHETIC_DEMO') == '1':
+        raise RuntimeError('Staging rows cannot coexist with synthetic mode')
+    opts = options(rows)
+    selected = query.get('record')
+    if selected is None:
+        selected = default_reference(rows)
+    elif select_record(rows, selected) is None:
+        selected = None
+    selected_row = select_record(rows, selected)
+    counterpart = next((r['record_id'] for r in rows if r['record_id'] != selected and selected_row and r['position_group']==selected_row['position_group']), next((r['record_id'] for r in rows if r['record_id'] != selected),None))
+    mode = 'Evaluación privada · datos históricos 2017/18' if private else 'M1 · demostración con perfiles ficticios'
+    title = {'home':'Inteligencia futbolística','explorer':'Explorador de jugadores','profile':'Ficha de jugador','compare':'Comparador de jugadores','similarity':'Similitud de perfiles'}[kind]
+    children = [html.Div([html.P(mode,className='ss-eyebrow'),html.H1(title,className='ss-title'),
+        html.P('Actividad por 100 eventos aceptados y ratios; minutos no validados.' if private else 'Ejemplos didácticos de conteos de temporada; minutos nominales ficticios.',className='ss-subtitle')],className='ss-hero ss-analysis-hero')]
+    if kind=='home':
+        modules=[('Explorador','Busca por nombre, competición y posición.','/explorador'),('Ficha de jugador','Analiza actividad y eficiencia de un perfil.','/ficha'),('Comparador','Contrasta dos perfiles con las mismas unidades.','/comparador'),('Similitud','Compara perfiles mediante coseno y navega al detalle.','/similitud')]
+        children += [html.Div([kpi(f'{len(rows):,}','Registros'),kpi(f'{len({r["player_id"] for r in rows}):,}','Jugadores únicos'),kpi(len({r['competition_id'] for r in rows}),'Competiciones'),kpi('M2–M4' if private else 'M1','Motor de similitud')],className='ss-kpi-grid'),
+            html.H2('Herramientas de análisis',className='ss-section-title'),
+            html.Div([dcc.Link(html.Div([html.H3(n),html.P(d),html.Span('Abrir módulo →',className='ss-module-link')]),href=url,className='home-card ss-module') for n,d,url in modules],className='ss-module-grid')]
+        if private:
+            children += [panel('Resultados del proyecto',[html.Div([kpi('3.071.395','Eventos de entrada'),kpi('2.832.753','Eventos aceptados'),kpi('1.914','Perfiles elegibles'),kpi('5.645','Comparaciones científicas')],className='ss-kpi-grid'),html.P('Evaluación histórica descriptiva; las métricas no son predicciones de rendimiento.')])]
+    elif kind=='explorer':
+        children += [html.Div([field('Jugador',dcc.Input(id='ind-search',type='text',placeholder='Buscar por nombre',debounce=True,style={'width':'100%'})),
+            field('Competición',dcc.Dropdown(id='ind-league',options=sorted({r['league_name'] for r in rows}),placeholder='Todas')),
+            field('Posición',dcc.Dropdown(id='ind-position',options=[{'label':POSITION_LABELS.get(k,k),'value':k} for k in sorted({r['position_group'] for r in rows if r['position_group']})],placeholder='Todas'))],className='ss-filters-row'),
+            html.Div(id='ind-results',role='status', **{'aria-live':'polite'})]
+    elif kind=='profile':
+        children += [html.Div([field('Jugador',dcc.Dropdown(id='ind-profile',options=opts,value=selected))],className='ss-filters-row'),html.Div(id='ind-profile-result')]
+    elif kind=='compare':
+        children += [html.Div([field('Jugador A',dcc.Dropdown(id='ind-a',options=opts,value=selected)),field('Jugador B',dcc.Dropdown(id='ind-b',options=opts,value=counterpart))],className='ss-filters-row'),html.Div(id='ind-compare-result')]
+    elif private:
+        children += [html.P('Selecciona M2, M3 o M4 en el motor experimental de similitud.',role='status')]
+    else:
+        children += [html.Div([field('Jugador de referencia',dcc.Dropdown(id='ind-sim-ref',options=opts,value=selected))],className='ss-filters-row'),
+            html.P('M1 · 9 variables de conteos. Misma posición y temporada, mínimo 450 minutos nominales y datos completos.'),
+            html.Div(id='ind-sim-result')]
+    return html.Div(children,className='ss-analysis')
+
+def format_metric(value, key):
+    if value is None: return 'Sin dato'
+    if key=='efficiency': return f'{value:.1%}'
+    if key=='activity_per100': return f'{value:.2f}'
+    return f'{value:,}'
 
 def od003_tables(rows):
     from dash import html
     from utils.od003_presentation import metric_groups
+    private = all(r.get('schema')=='wyscout-functional-v1' for r in rows)
     groups = [metric_groups(row, minutes_validated=False) for row in rows]
     for row, group in zip(rows, groups):
         group['activity_per100'] = row.get('activity_per100', dict.fromkeys(group['activity']))
-    sections = []
-    for key, title in (('activity','Actividad acumulada'),('efficiency','Eficiencia'),('activity_per100','Estilo de actividad por 100 eventos aceptados'),('per90','Productividad por 90 minutos')):
-        def format_value(value):
-            if value is None:
-                return 'Sin dato'
-            return f'{value:.1%}' if key == 'efficiency' else (f'{value:.2f}' if key == 'activity_per100' else str(value))
-        sections.append(html.Div([html.H3(title),html.Table([
-            html.Tr([html.Th('Métrica', scope='col')]+[html.Th(r['player_name']+' · '+r['team_name'], scope='col') for r in rows])
-        ]+[html.Tr([html.Th(OD003_LABELS[metric]+(' /90' if key == 'per90' else ''), scope='row')]+[html.Td(format_value(g[key][metric])) for g in groups])
-           for metric in groups[0][key]])]))
-    return html.Div([html.P('Minutos no validados: productividad temporal no disponible.'),html.P('Las tasas por 100 eventos describen estilo de actividad, no rendimiento por tiempo.')]+sections)
+    main_key = 'activity_per100' if private else 'activity'
+    metrics = ('goals','assists','shots_on_target','passes','interceptions')
+    visual = []
+    for key in metrics:
+        vals = [g[main_key][key] for g in groups]
+        maximum = max((v for v in vals if v is not None),default=0)
+        visual.append(html.Div([html.Strong(OD003_LABELS[key]),*[html.Div([
+            html.Span(row['player_name'],className='ss-bar-label'),
+            html.Div(html.Div(style={'width':f'{100*v/maximum if v is not None and maximum else 0:.2f}%','background':'#e1bd73' if i==0 else '#6ea8d8'},className='ss-metric-fill'),className='ss-metric-track'),
+            html.Strong(format_metric(v,main_key))],className='ss-metric-row') for i,(row,v) in enumerate(zip(rows,vals))]],className='ss-metric-group'))
+    sections = [panel('Perfil de actividad',[html.P('Por 100 eventos aceptados' if private else 'Conteos ficticios de temporada. Escala relativa dentro de cada métrica.'),*visual])]
+    for key,title in [('activity','Actividad acumulada'),('efficiency','Ratios de eficiencia')]+([('activity_per100','Actividad por 100 eventos aceptados')] if private else []):
+        sections.append(panel(title,[html.Table([
+            html.Thead(html.Tr([html.Th('Métrica',scope='col')]+[html.Th(r['player_name'],scope='col') for r in rows])),
+            html.Tbody([html.Tr([html.Th(OD003_LABELS[metric],scope='row')]+[html.Td(format_metric(g[key][metric],key)) for g in groups]) for metric in groups[0][key]])],className='ss-analysis-table')]))
+    return html.Div(sections)
+
+def profile_card(row):
+    from dash import html, dcc
+    from urllib.parse import urlencode
+    private = row.get('schema')=='wyscout-functional-v1'
+    return html.Div([html.H2(row['player_name']),html.P(row['team_name']+' · '+row['league_name']+' · '+row['season']),
+        html.Div([kpi(position_label(row),'Posición'),kpi(display(row.get('accepted_events' if private else 'minutes')),'Eventos aceptados' if private else 'Minutos nominales'),
+                  kpi(display(row.get('goals')),'Goles'),kpi(display(row.get('assists')),'Asistencias')],className='ss-kpi-grid'),
+        html.Div([dcc.Link('Comparar este jugador',href='/comparador?'+urlencode({'record':row['record_id']}),className='ss-cta'),dcc.Link('Buscar similares',href='/similitud?'+urlencode({'record':row['record_id']}),className='ss-cta')],className='ss-context-actions')],className='ss-card')
 
 def register_callbacks(kind, *, row_provider=presentation_rows):
     from dash import callback, Input, Output, html, dcc
@@ -199,31 +279,34 @@ def register_callbacks(kind, *, row_provider=presentation_rows):
         @callback(Output('ind-results','children'),Input('ind-league','value'),Input('ind-position','value'),Input('ind-search','value'))
         def render(league,position,search):
             rows=filter_rows(row_provider(),league,position,search)
-            return html.Div([html.P(str(len(rows))+' registros' if rows else 'No hay jugadores que coincidan con los filtros.')]+[html.Div([dcc.Link(r['player_name'],href='/ficha?'+urlencode({'record':r['record_id']})),html.Span(' · '+r['team_name']+' · '+r['league_name']+' · '+('Minutos no validados' if r.get('minutes') is None else str(r['minutes'])+' min nominales'))],className='ss-card') for r in rows])
+            if not rows: return panel('Explorador',[html.P('No hay jugadores que coincidan con los filtros.')])
+            return panel(f'{len(rows):,} registros encontrados',[html.P('Se muestran los primeros 50. Usa los filtros o el nombre para localizar cualquier registro.' if len(rows)>50 else 'Selecciona un jugador para abrir su ficha.'),
+                html.Table([html.Thead(html.Tr([html.Th(x,scope='col') for x in ('Jugador','Equipo','Competición','Posición','Goles','Asistencias')])),html.Tbody([
+                    html.Tr([html.Td(dcc.Link(r['player_name'],href='/ficha?'+urlencode({'record':r['record_id']}))),html.Td(r['team_name']),html.Td(r['league_name']),html.Td(position_label(r)),html.Td(display(r.get('goals'))),html.Td(display(r.get('assists')))]) for r in rows[:50]])],className='ss-analysis-table')])
     elif kind=='profile':
         @callback(Output('ind-profile-result','children'),Input('ind-profile','value'))
         def render(rid):
             row=select_record(row_provider(),rid)
-            if row is None: return html.P('Registro no disponible')
-            return html.Div([html.H2(row['player_name']),html.P(row['team_name']+' · '+row['league_name']),html.P('Eventos aceptados: '+display(row.get('accepted_events'))),html.Table([html.Tr([html.Th({'age_years':'Edad','position_group':'Posición'}[k], scope='row'),html.Td(display(row.get(k)))]) for k in ('age_years','position_group')]),od003_tables([row])])
+            if row is None: return panel('Ficha',[html.P('Selecciona un registro válido.')])
+            return html.Div([profile_card(row),od003_tables([row])])
     elif kind=='compare':
         @callback(Output('ind-compare-result','children'),Input('ind-a','value'),Input('ind-b','value'))
         def render(a,b):
             rows=row_provider()
             x,y=select_record(rows,a),select_record(rows,b)
-            if x is None or y is None: return html.P('Selecciona dos registros válidos', role='status')
-            if a == b: return html.P('Selecciona dos registros diferentes', role='status')
-            return od003_tables([x,y])
-
+            if x is None or y is None: return panel('Comparación',[html.P('Selecciona dos registros válidos.')])
+            if a == b: return panel('Comparación',[html.P('Selecciona dos registros diferentes.')])
+            return html.Div([html.Div([profile_card(x),profile_card(y)],className='ss-comparison-grid'),od003_tables([x,y])])
     elif kind=='similarity':
         @callback(Output('ind-sim-result','children'),Input('ind-sim-ref','value'))
         def render(rid):
             results, features, count = similarity_rows(presentation_rows(), rid)
-            return html.Div([
-                html.P(f'Cohorte elegible (incluye referencia): {count} · Variables activas: '+(', '.join(features) or 'ninguna')),
-                html.P('Sin candidatos válidos' if not results else f'{len(results)} candidatos'),
-                html.Table([html.Tr([html.Th('Jugador'),html.Th('Equipo'),html.Th('Coseno')])]+[
-                    html.Tr([html.Td(dcc.Link(r['player_name'],href='/ficha?'+urlencode({'record':r['record_id']}))),html.Td(r['team_name']),html.Td(f'{score:.4f}')]) for r,score in results])])
+            labels=', '.join(OD003_LABELS[k] for k in features) or 'ninguna'
+            if not results:
+                return panel('Sin candidatos válidos',[html.P('Esta referencia no reúne las variables completas, minutos nominales o cohorte posicional requeridos. Selecciona otro perfil.'),html.P(f'Cohorte elegible: {count} · Variables activas: {labels}')])
+            return html.Div([html.Div([kpi(len(results),'Candidatos'),kpi(count,'Cohorte elegible'),kpi(len(features),'Variables activas'),kpi(f'{results[0][1]:.1%}','Mejor similitud')],className='ss-kpi-grid'),
+                panel('Ranking de perfiles similares',[html.P('Variables: '+labels),html.Table([html.Thead(html.Tr([html.Th(h,scope='col') for h in ('Ranking','Jugador','Equipo','Similitud coseno')])),html.Tbody([
+                    html.Tr([html.Td(i),html.Td(dcc.Link(r['player_name'],href='/ficha?'+urlencode({'record':r['record_id']}))),html.Td(r['team_name']),html.Td(html.Div([html.Div(html.Div(style={'width':f'{score*100:.2f}%'},className='ss-metric-fill'),className='ss-metric-track'),html.Strong(f'{score:.2%}')],className='ss-ranked-score'))]) for i,(r,score) in enumerate(results,1)])],className='ss-analysis-table')])])
 
 
 def load_synthetic_envelope(payload, manifest, trusted_digest, trusted_payload_digest, approved_pins):

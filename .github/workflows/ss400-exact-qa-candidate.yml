@@ -1,0 +1,64 @@
+name: SS400 exact candidate ZIP handoff
+on:
+  push:
+    branches:
+      - qa/ss400-exact-zip-73550d9
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout exact frozen candidate
+        uses: actions/checkout@v4
+        with:
+          ref: 73550d9de3b157ad735c818d5dbfc78480f6d80e
+          persist-credentials: false
+      - name: Reproduce ZIP and verify committed bytes
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, zipfile
+          sha = "73550d9de3b157ad735c818d5dbfc78480f6d80e"
+          assert subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() == sha
+          paths = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
+          paths = [p for p in paths if p]
+          assert len(paths) == 60, (len(paths), paths)
+          allowed_roots = {"README.md", "README_EN.md", "LICENSE", "install.bat", "start-m1-demo.bat", "start-scouting-v2-demo.bat", "requirements-windows-py313.lock"}
+          assert all(p.startswith(("app_dash/", "smartscout_data/", "docs/screenshots/")) or p in allowed_roots for p in paths)
+          assert len([p for p in paths if p.startswith("docs/screenshots/")]) == 6
+          assert all(not pathlib.Path(p).is_symlink() for p in paths)
+          assert not any("transfermarkt" in p.lower() or p.endswith((".csv", ".parquet", ".json", ".ipynb")) for p in paths)
+          expected = {p: subprocess.check_output(["git", "rev-parse", "HEAD:"+p], text=True).strip() for p in paths}
+          out = "SmartScout-Portfolio-QA-73550d9.zip"
+          meta = []
+          with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+              for p in sorted(paths):
+                  data = pathlib.Path(p).read_bytes()
+                  git_blob = hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+                  assert git_blob == expected[p], (p, git_blob, expected[p])
+                  zi = zipfile.ZipInfo(p, date_time=(2026,12,12,0,0,0))
+                  zi.compress_type = zipfile.ZIP_DEFLATED
+                  zi.external_attr = (0o100644 << 16)
+                  z.writestr(zi, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+                  meta.append({"path": p, "git_blob_sha1": git_blob, "sha256":hashlib.sha256(data).hexdigest(), "bytes":len(data)})
+          with zipfile.ZipFile(out) as z:
+              assert z.testzip() is None
+              assert z.namelist() == sorted(paths)
+              assert all(z.read(p) == pathlib.Path(p).read_bytes() for p in paths)
+          digest=hashlib.sha256(pathlib.Path(out).read_bytes()).hexdigest()
+          pathlib.Path(out+".sha256").write_text(digest+"  "+out+"\n")
+          pathlib.Path("SmartScout-Portfolio-QA-manifest.json").write_text(json.dumps({"commit":sha,"status":"QA_CANDIDATE_NOT_RELEASED","count":len(meta),"zip_sha256":digest,"files":meta},ensure_ascii=False,indent=2)+"\n")
+          print("EXACT_CANDIDATE_ZIP_PASS",sha,len(paths),digest)
+          PY
+      - name: Upload QA only - not a final release
+        uses: actions/upload-artifact@v4
+        with:
+          name: ss400-exact-qa-candidate-73550d9
+          path: |
+            SmartScout-Portfolio-QA-73550d9.zip
+            SmartScout-Portfolio-QA-73550d9.zip.sha256
+            SmartScout-Portfolio-QA-manifest.json
+          retention-days: 7
+          if-no-files-found: error
